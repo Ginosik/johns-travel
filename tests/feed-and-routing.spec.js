@@ -64,6 +64,17 @@ test("opens Hindi directly and reveals the original recording and transliteratio
   await expect(page.locator(".translation-transliteration")).toContainText("Namaste! Mera naam John hai.");
 });
 
+test("opens the Hindi lesson from John and Nicky's shared character shortcut", async ({ page }) => {
+  await page.goto("/");
+  const characters = page.getByRole("complementary", { name: "Personagens" });
+  const duo = characters.getByRole("link", { name: "Aprender hindi com John e Nicky" });
+  await expect(duo).toBeVisible();
+  await expect(duo.locator("img")).toHaveCount(2);
+  await duo.click();
+  await expect(page).toHaveURL("/hindi/1");
+  await expect(page.getByRole("button", { name: "Iniciar conversa" })).toBeVisible();
+});
+
 test("supports direct story visits, legacy redirects, and unknown stories", async ({ page }) => {
   await page.goto("/day/1");
   await expect(page.locator(".conversation-message")).toHaveCount(0);

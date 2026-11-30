@@ -5,8 +5,10 @@ import PostPreview from "../components/PostPreview.jsx";
 import { feedTranslations } from "../data/feedTranslations.js";
 import { marianaContent } from "../data/marianaContent.js";
 import { maluzinha } from "../data/maluzinha.js";
-import { posts } from "../data/posts.js";
+import { getPostById, posts } from "../data/posts.js";
 import { useLanguage } from "../context/LanguageContext.jsx";
+
+const hindiPost = getPostById("hindi-1");
 
 function FeedPage({ onOpenPost }) {
   const { language, toggleLanguage } = useLanguage();
@@ -54,6 +56,18 @@ function FeedPage({ onOpenPost }) {
         </Link>
         <Link className="character-rail-item" to={maluzinha.href} aria-label={maluzinha.labels[language].openProfile} data-tooltip={maluzinha.name}>
           <img src={maluzinha.avatar} alt="" width="384" height="384" />
+        </Link>
+        <Link
+          className="character-rail-item hindi-pair"
+          to={hindiPost.href}
+          aria-label={strings.hindiPairLink}
+          data-tooltip={strings.hindiPairName}
+        >
+          <span className="hindi-pair-portraits" aria-hidden="true">
+            <img src={hindiPost.story.avatars.John.src} alt="" />
+            <img src={hindiPost.story.avatars.Nicky.src} alt="" />
+          </span>
+          <span aria-hidden="true">Hindi</span>
         </Link>
       </aside>
 

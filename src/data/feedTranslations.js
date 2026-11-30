@@ -28,6 +28,8 @@ export const feedTranslations = {
     hindi1PostSubtitle: "Hindi 1 - Meeting someone",
     hindi1PostCopy: "Learn how to greet someone, introduce yourself, and say goodbye in Hindi.",
     hindi1CoverAlt: "A café table representing a first conversation in Hindi",
+    hindiPairName: "John and Nicky",
+    hindiPairLink: "Learn Hindi with John and Nicky",
     openPost: "Open post",
     toggle: "Portuguese"
   },
@@ -60,6 +62,8 @@ export const feedTranslations = {
     hindi1PostSubtitle: "Hindi 1 - Conhecendo alguém",
     hindi1PostCopy: "Aprenda a cumprimentar alguém, se apresentar e se despedir em hindi.",
     hindi1CoverAlt: "Mesa de café representando uma primeira conversa em hindi",
+    hindiPairName: "John e Nicky",
+    hindiPairLink: "Aprender hindi com John e Nicky",
     openPost: "Abrir post",
     toggle: "English"
   }
