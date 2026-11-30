@@ -24,6 +24,10 @@ export const feedTranslations = {
     day4PostSubtitle: "Day 4 - Buying Fruit at a Street Market",
     day4PostCopy: "A fruit stall, polite price questions, and the mystery of buying one piece or a kilo.",
     day4CoverAlt: "Colorful fruit stall at a Brazilian street market with a vendor scale",
+    hindi1PostAria: "Open the first Hindi story",
+    hindi1PostSubtitle: "Hindi 1 - Meeting someone",
+    hindi1PostCopy: "Learn how to greet someone, introduce yourself, and say goodbye in Hindi.",
+    hindi1CoverAlt: "A café table representing a first conversation in Hindi",
     openPost: "Open post",
     toggle: "Portuguese"
   },
@@ -52,6 +56,10 @@ export const feedTranslations = {
     day4PostSubtitle: "Dia 4 - Comprando frutas na feira",
     day4PostCopy: "Uma barraca de frutas, perguntas educadas sobre pre\u00e7os e a d\u00favida entre comprar uma unidade ou um quilo.",
     day4CoverAlt: "Barraca colorida de frutas em uma feira brasileira com uma balan\u00e7a de vendedor",
+    hindi1PostAria: "Abrir a primeira história em hindi",
+    hindi1PostSubtitle: "Hindi 1 - Conhecendo alguém",
+    hindi1PostCopy: "Aprenda a cumprimentar alguém, se apresentar e se despedir em hindi.",
+    hindi1CoverAlt: "Mesa de café representando uma primeira conversa em hindi",
     openPost: "Abrir post",
     toggle: "English"
   }

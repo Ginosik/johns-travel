@@ -38,6 +38,8 @@ function DayPostPage({ initialPlayback = null, nextPost, post, previousPost }) {
   const { language, toggleLanguage } = useLanguage();
   const story = post.story;
   const strings = story.translations[language];
+  const translationLanguage = story.translationLanguage ?? "pt";
+  const translationBadge = translationLanguage.toUpperCase();
   const { audioState, playMessageAudio, playMessageAudioWhenPossible, playingPath } = useMessageAudio(initialPlayback);
   const isComplete = nextMessageIndex >= story.conversation.length;
   const visibleMessages = story.conversation.slice(0, nextMessageIndex);
@@ -128,6 +130,7 @@ function DayPostPage({ initialPlayback = null, nextPost, post, previousPost }) {
         avatarSrc={avatar?.src}
         isPlaying={playingPath === audioPath}
         message={message}
+        messageLanguage={story.chatLanguage}
         onPlay={playMessageAudio}
         wordTranslations={story.wordTranslations}
         ref={index === visibleMessages.length - 1 ? latestMessageRef : undefined}
@@ -154,6 +157,7 @@ function DayPostPage({ initialPlayback = null, nextPost, post, previousPost }) {
           subtitle={strings.subtitle}
         />
         <p className="post-copy">{strings.intro}</p>
+        {strings.learningDirection && <p className="learning-direction">{strings.learningDirection}</p>}
 
         <div className="conversation-toolbar">
           <p
@@ -176,7 +180,7 @@ function DayPostPage({ initialPlayback = null, nextPost, post, previousPost }) {
             onClick={toggleTranslation}
             ref={translationToggleRef}
           >
-            <span aria-hidden="true">PT</span>
+            <span aria-hidden="true">{translationBadge}</span>
             {isTranslationOpen ? strings.hideTranslation : strings.showTranslation}
           </button>
         </div>
@@ -195,7 +199,7 @@ function DayPostPage({ initialPlayback = null, nextPost, post, previousPost }) {
               {isTranslationOpen && (
                 <aside className="conversation-translation" id="conversation-translation" aria-labelledby="translation-title">
                   <div className="translation-panel-heading">
-                    <span className="translation-language" aria-hidden="true">PT</span>
+                    <span className="translation-language" aria-hidden="true">{translationBadge}</span>
                     <h2 id="translation-title">{strings.translationTitle}</h2>
                     <span className="translation-panel-progress">{visibleMessages.length} {strings.progressOf} {story.conversation.length}</span>
                   </div>
@@ -219,6 +223,9 @@ function DayPostPage({ initialPlayback = null, nextPost, post, previousPost }) {
                       note={languageNotes[index]}
                       noteLabel={strings.languageNoteLabel}
                       translation={story.conversationTranslations[index]}
+                      translationLanguage={translationLanguage}
+                      transliteration={story.transliterations?.[index]}
+                      transliterationLabel={strings.transliterationLabel}
                     />
                   </div>
                 ) : (

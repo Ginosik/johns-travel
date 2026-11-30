@@ -1,0 +1,679 @@
+@font-face {
+  font-family: Fraunces;
+  src: url("/fonts/maluzinha/fraunces-latin-ext.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Fraunces;
+  src: url("/fonts/maluzinha/fraunces-latin.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@media screen {
+  body:has(.maluzinha-page) {
+    background: radial-gradient(ellipse at 50% 0, #fbefda 0 18%, transparent 73%),
+      repeating-linear-gradient(90deg, #61491910 0 1px, transparent 1px 6px), #e9d8b9;
+  }
+
+  #root:has(.maluzinha-page) > .topbar {
+    background: #fffaeb;
+    border-bottom: 3px solid #be8541;
+    box-shadow: 0 4px 16px #25203a22;
+  }
+
+  #root:has(.maluzinha-page) > .shell {
+    width: min(1280px, 100%);
+    padding: clamp(.65rem, 2.6vw, 2.5rem);
+  }
+
+  .maluzinha-page {
+    --maluzinha-ink: #2b2232;
+    --maluzinha-accent: #382a65;
+    --maluzinha-border: #d8c8a8;
+    --maluzinha-wash: #efe9fb;
+    --maluzinha-weave: #322258;
+    --maluzinha-thread: #b4772e;
+    --maluzinha-paper: #fffaed;
+    --maluzinha-display: Fraunces, Georgia, serif;
+    --maluzinha-stripes: repeating-linear-gradient(90deg, var(--maluzinha-weave) 0 7px, #e7b56e 7px 9px, var(--maluzinha-weave) 9px 12px, #f7e6b7 12px 13px, var(--maluzinha-weave) 13px 31px, #df9a61 31px 35px, var(--maluzinha-weave) 35px 42px);
+    gap: clamp(1.45rem, 4vw, 3.6rem);
+    font-family: system-ui, "Segoe UI", sans-serif;
+  }
+
+  .maluzinha-page :is(h1, h2, h3) {
+    font-family: var(--maluzinha-display);
+    font-optical-sizing: auto;
+    text-wrap: pretty;
+  }
+
+  .maluzinha-page h2 {
+    font-size: clamp(2rem, 4.5vw, 3.65rem);
+    letter-spacing: -.04em;
+  }
+
+  .maluzinha-page h3 {
+    font-size: clamp(1.32rem, 2.4vw, 1.85rem);
+    line-height: 1.2;
+    letter-spacing: -.025em;
+  }
+
+  .maluzinha-page p {
+    line-height: 1.67;
+  }
+
+  .maluzinha-profile,
+  .maluzinha-curriculum,
+  .maluzinha-conversation,
+  .maluzinha-worksheet {
+    isolation: isolate;
+    border-radius: clamp(.8rem, 1.8vw, 1.5rem);
+    box-shadow: 0 18px 42px #4f321626, inset 0 0 0 1px #ffffff70;
+  }
+
+  .maluzinha-profile::before,
+  .maluzinha-curriculum::before,
+  .maluzinha-conversation::before,
+  .maluzinha-worksheet::before {
+    inset: 0;
+    z-index: -1;
+    width: auto;
+    height: auto;
+    border-radius: inherit;
+    background: var(--maluzinha-stripes) top / 100% 12px no-repeat,
+      var(--maluzinha-stripes) bottom / 100% 6px no-repeat;
+    pointer-events: none;
+  }
+
+  .maluzinha-profile {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+    align-items: center;
+    gap: clamp(1.35rem, 5vw, 5.25rem);
+    min-height: 27rem;
+    padding: clamp(1.7rem, 5.1vw, 5.1rem);
+    border: 1px solid #a27552;
+    color: #fff6dc;
+    background: linear-gradient(100deg, #211538f2 4%, #281943e5 42%, #43296048 92%),
+      url("/images/maluzinha/indigo.webp") center / cover, #29204b;
+  }
+
+  .maluzinha-profile::before {
+    background: var(--maluzinha-stripes) top / 100% 13px no-repeat,
+      var(--maluzinha-stripes) bottom / 100% 13px no-repeat;
+  }
+
+  .maluzinha-profile::after {
+    position: absolute;
+    inset: 1.1rem;
+    z-index: -1;
+    border: 1px solid #f3c76e91;
+    border-radius: .55rem;
+    background: radial-gradient(circle at 0 0, #f9d88a 0 3px, transparent 4px),
+      radial-gradient(circle at 100% 0, #f9d88a 0 3px, transparent 4px),
+      radial-gradient(circle at 0 100%, #f9d88a 0 3px, transparent 4px),
+      radial-gradient(circle at 100% 100%, #f9d88a 0 3px, transparent 4px);
+    content: "";
+    pointer-events: none;
+  }
+
+  .maluzinha-profile-language {
+    display: inline-block;
+    margin-block-end: .65rem;
+    color: #f6ca7a;
+    font-size: .82rem;
+    font-weight: 750;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+
+  .maluzinha-profile h1 {
+    margin-inline-start: -.04em;
+    font-size: clamp(2.65rem, 8vw, 8rem);
+    font-weight: 850;
+    letter-spacing: -.075em;
+    line-height: .94;
+  }
+
+  .maluzinha-profile-copy p {
+    max-inline-size: 43ch;
+    margin-top: 1rem;
+    color: #fff1d7;
+    font-size: clamp(.98rem, 1.6vw, 1.2rem);
+  }
+
+  .maluzinha-profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .65rem;
+    margin-top: 1.45rem;
+  }
+
+  .maluzinha-page .maluzinha-profile-link,
+  .maluzinha-profile .maluzinha-print {
+    min-height: 44px;
+    padding: .63rem .9rem;
+    border: 1px solid #f8d88d;
+    border-radius: .32rem;
+    font-weight: 750;
+  }
+
+  .maluzinha-page .maluzinha-profile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    color: #2e1b41;
+    background: #f6ce83;
+    text-decoration: none;
+  }
+
+  .maluzinha-profile-link::after {
+    content: "↓";
+  }
+
+  .maluzinha-profile .maluzinha-print {
+    color: #fff4d9;
+    background: #241739a6;
+  }
+
+  .maluzinha-page .maluzinha-profile-link:hover,
+  .maluzinha-profile .maluzinha-print:hover {
+    color: #2e1b41;
+    background: #ffe5ab;
+  }
+
+  .maluzinha-portrait {
+    position: relative;
+    width: min(100%, 27rem);
+    margin: 0 auto;
+    padding: .6rem;
+    border: 1px solid #f6cf83;
+    border-radius: 47% 47% .65rem .65rem;
+    background: repeating-linear-gradient(45deg, #e6b263 0 2px, #492c62 2px 5px, #f2d7a0 5px 6px, #492c62 6px 10px);
+    box-shadow: 0 0 0 .35rem #f8c46b25, 0 15px 48px #160d2f94;
+  }
+
+  .maluzinha-portrait::after {
+    position: absolute;
+    inset: auto 12% -.55rem;
+    height: .55rem;
+    background: var(--maluzinha-stripes);
+    border-radius: 0 0 1rem 1rem;
+    content: "";
+  }
+
+  .maluzinha-portrait .maluzinha-avatar {
+    width: 100%;
+    border: 2px solid #ffdd98;
+    border-radius: 47% 47% .4rem .4rem;
+  }
+
+  .maluzinha-curriculum,
+  .maluzinha-conversation,
+  .maluzinha-worksheet {
+    padding: clamp(1.2rem, 4.4vw, 3.65rem);
+    border: 1px solid #c9ad79;
+    background: radial-gradient(ellipse at 100% 0, #fff2cbcc, transparent 42%), var(--maluzinha-paper);
+  }
+
+  .maluzinha-curriculum-heading {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: 1rem 2.5rem;
+  }
+
+  .maluzinha-curriculum-heading > div {
+    max-width: 58ch;
+    padding-inline-start: 1rem;
+    border-inline-start: 3px double #a67431;
+  }
+
+  .maluzinha-curriculum-heading p:first-child {
+    margin-top: 0;
+  }
+
+  .maluzinha-curriculum-units {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: clamp(.75rem, 2vw, 1.5rem);
+    margin-top: clamp(1.3rem, 3vw, 2.5rem);
+  }
+
+  .maluzinha-page [data-unit="home"] {
+    --maluzinha-accent: #17554d;
+    --maluzinha-weave: #17504b;
+    --maluzinha-thread: #ab712b;
+    --maluzinha-wash: #e4f0e4;
+  }
+
+  .maluzinha-page [data-unit="market"] {
+    --maluzinha-accent: #913d28;
+    --maluzinha-weave: #763118;
+    --maluzinha-thread: #b88425;
+    --maluzinha-wash: #f8e7d5;
+  }
+
+  .maluzinha-curriculum-units > section {
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid #a97e4c;
+    border-radius: .7rem;
+    background: #fffcf2;
+    box-shadow: 0 9px 22px #452a1d1b;
+  }
+
+  .maluzinha-unit-cover {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: end;
+    min-height: 13rem;
+    aspect-ratio: 1.39;
+    color: #fff9e9;
+    background: var(--maluzinha-weave);
+    border-bottom: .32rem solid #c8984e;
+  }
+
+  .maluzinha-unit-cover::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(0deg, #160e23ed, #160e2360 40%, transparent 74%);
+    content: "";
+  }
+
+  .maluzinha-unit-cover img {
+    position: absolute;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 49%;
+  }
+
+  .maluzinha-unit-cover-copy {
+    padding: .85rem 1rem 1rem;
+  }
+
+  .maluzinha-unit-cover-copy span,
+  .maluzinha-unit-links a span,
+  .maluzinha-lesson-kind {
+    display: block;
+    font-family: system-ui, "Segoe UI", sans-serif;
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .115em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  .maluzinha-unit-cover-copy span {
+    color: #ffe0a4;
+  }
+
+  .maluzinha-unit-cover-copy h3 {
+    margin-top: .22rem;
+    font-size: clamp(1.6rem, 3vw, 2.65rem);
+    font-weight: 800;
+  }
+
+  .maluzinha-curriculum .maluzinha-unit-links {
+    margin: 0;
+    padding: .32rem .6rem .7rem;
+    list-style: none;
+  }
+
+  .maluzinha-unit-links li + li {
+    margin-top: 0;
+    border-top: 1px solid #e4d2af;
+  }
+
+  .maluzinha-unit-links a {
+    position: relative;
+    display: block;
+    min-height: 54px;
+    padding: .65rem 1.5rem .65rem .42rem;
+    color: var(--maluzinha-ink);
+    font-weight: 650;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .maluzinha-unit-links a span {
+    margin-bottom: .18rem;
+    color: var(--maluzinha-accent);
+  }
+
+  .maluzinha-unit-links a::after {
+    position: absolute;
+    inset: 50% .35rem auto auto;
+    color: var(--maluzinha-accent);
+    content: "↘";
+    transform: translateY(-50%);
+  }
+
+  .maluzinha-unit-links a:hover {
+    background: var(--maluzinha-wash);
+  }
+
+  .maluzinha-page .maluzinha-textile-credit {
+    margin-top: 1.65rem;
+    padding-top: .8rem;
+    color: #533a2e;
+  }
+
+  .maluzinha-lesson {
+    gap: clamp(1.3rem, 3vw, 2.5rem);
+  }
+
+  .maluzinha-lesson :is(.maluzinha-conversation, .maluzinha-worksheet) {
+    gap: 1.6rem;
+  }
+
+  .maluzinha-lesson :is(.maluzinha-conversation, .maluzinha-worksheet) > * {
+    width: min(100%, 880px);
+    margin-inline: auto;
+  }
+
+  .maluzinha-lesson-header {
+    padding: 0 0 .95rem;
+    border-bottom: 3px double #bc9458;
+  }
+
+  .maluzinha-lesson-header h2 {
+    color: var(--maluzinha-accent);
+  }
+
+  .maluzinha-lesson-header p {
+    max-inline-size: 64ch;
+  }
+
+  .maluzinha-lesson-kind {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    margin-bottom: .45rem;
+    color: var(--maluzinha-accent);
+  }
+
+  .maluzinha-lesson-kind::before {
+    width: .5rem;
+    height: .5rem;
+    background: var(--maluzinha-thread);
+    content: "";
+    transform: rotate(45deg);
+  }
+
+  .maluzinha-lesson .maluzinha-scene {
+    width: min(100%, 1024px);
+    margin-block: 0;
+    padding: .42rem;
+    border: 1px solid var(--maluzinha-weave);
+    background: var(--maluzinha-stripes);
+    border-radius: .65rem;
+    box-shadow: 0 10px 25px #452a1d25;
+  }
+
+  .maluzinha-scene img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2.4;
+    object-fit: cover;
+    object-position: 50% 47%;
+    border: 1px solid #ffdfa4;
+    border-radius: .4rem;
+  }
+
+  .maluzinha-dialogue {
+    padding: clamp(.8rem, 3vw, 1.8rem);
+    border: 1px solid var(--maluzinha-border);
+    border-radius: .7rem;
+    background: linear-gradient(#fff9eee8, #fff9edf4),
+      url("/images/maluzinha/indigo.webp") center / 28rem auto;
+  }
+
+  .maluzinha-turn,
+  .maluzinha-turn.teacher {
+    min-width: min(15rem, 94%);
+    padding: .65rem .85rem;
+    border-radius: .45rem;
+    box-shadow: 0 3px 8px #35263512;
+  }
+
+  .maluzinha-turn:has(.mariana-audio-button.is-playing) {
+    outline: 2px solid var(--maluzinha-thread);
+    outline-offset: 2px;
+    background: #fff2c8;
+  }
+
+  .maluzinha-turn [lang="yo"] {
+    font-family: var(--maluzinha-display);
+    font-size: clamp(1.1rem, 2.5vw, 1.42rem);
+  }
+
+  .maluzinha-dialogue-guide,
+  .maluzinha-history-copy,
+  .maluzinha-text-reading,
+  .maluzinha-study-practice {
+    padding: clamp(.85rem, 2vw, 1.25rem);
+    border-inline-start: .28rem solid var(--maluzinha-thread);
+    border-radius: 0 .6rem .6rem 0;
+    background: var(--maluzinha-wash);
+  }
+
+  .maluzinha-history .maluzinha-lesson-header {
+    padding: clamp(1rem, 4vw, 2rem);
+    border: 1px solid #a78049;
+    border-radius: .6rem;
+    color: #fff9e7;
+    background: linear-gradient(90deg, var(--maluzinha-weave), #2b1c37ba),
+      url("/images/maluzinha/indigo.webp") center / cover;
+  }
+
+  .maluzinha-history .maluzinha-lesson-header h2,
+  .maluzinha-history .maluzinha-lesson-kind {
+    color: inherit;
+  }
+
+  .maluzinha-history-art {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(.9rem, 3vw, 2.3rem);
+    margin-block: .3rem;
+    padding: clamp(.7rem, 2.25vw, 1.8rem);
+    border: 1px solid #b59158;
+    border-radius: .6rem;
+    background: linear-gradient(105deg, #ebd4ac, #fff0d4 60%, #f2dfbb);
+    box-shadow: inset 0 0 0 .33rem #ffffff57, 0 8px 18px #39272017;
+  }
+
+  .maluzinha-history-art-frame {
+    min-width: 0;
+    padding: .42rem;
+    border: 1px solid #8e6840;
+    border-radius: .25rem;
+    background: var(--maluzinha-stripes);
+  }
+
+  .maluzinha-history-art img {
+    width: 100%;
+    height: clamp(15rem, 36vw, 23rem);
+    object-fit: contain;
+    border: 1px solid #e6c18a;
+    background: #251d2e;
+  }
+
+  .maluzinha-history-art figcaption {
+    padding: .35rem;
+  }
+
+  .maluzinha-history-art figcaption h3 {
+    color: var(--maluzinha-accent);
+    font-size: clamp(1.45rem, 2.8vw, 2.4rem);
+  }
+
+  .maluzinha-history-art figcaption a {
+    display: inline-block;
+    margin-top: .75rem;
+    font-size: .82rem;
+  }
+
+  .maluzinha-study-overview {
+    gap: 1.2rem;
+  }
+
+  .maluzinha-study-index,
+  .maluzinha-study-plan {
+    padding: 1.15rem 1.25rem;
+    border: 1px solid #c4a777;
+    border-top: .35rem double #ac7f44;
+    border-radius: .6rem;
+    background: #fff6df;
+    box-shadow: 0 6px 18px #4d351314;
+  }
+
+  .maluzinha-study-index {
+    background: var(--maluzinha-wash);
+  }
+
+  .maluzinha-study-index a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .maluzinha-study-section {
+    margin-block: 2.1rem;
+    padding-block-start: 1.1rem;
+    border-block-start: 3px double #ba9c69;
+  }
+
+  .maluzinha-study-section > p {
+    max-inline-size: 76ch;
+    font-size: 1.04rem;
+  }
+
+  .maluzinha-study-table th,
+  .maluzinha-study-table td {
+    border-color: #bda77e;
+  }
+
+  .maluzinha-study-table thead {
+    color: #fff8df;
+    background: var(--maluzinha-weave);
+  }
+
+  .maluzinha-study-table tbody tr:nth-child(odd) {
+    background: #f6ead1;
+  }
+
+  .maluzinha-phrases > div {
+    padding: .7rem 1rem;
+    border-color: #d1b78c;
+    border-inline-start: .22rem solid var(--maluzinha-thread);
+    background: #fff7e3;
+  }
+
+  .maluzinha-phrases dt {
+    font-family: var(--maluzinha-display);
+    font-size: 1.2rem;
+  }
+
+  .maluzinha-drawing {
+    border-color: #ae8f62;
+    background-color: #fff9e9;
+    background-image: radial-gradient(circle at 2px 2px, #946a4642 1px, transparent 1.25px);
+    background-size: .9rem .9rem;
+  }
+
+  .maluzinha-study-sources {
+    border-top: 3px double #ba9c69;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  .maluzinha-profile {
+    min-height: auto;
+  }
+
+  .maluzinha-curriculum-units {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .maluzinha-curriculum-heading {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 560px) {
+  .maluzinha-profile {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 2rem 1.5rem 2.5rem;
+    background-image: linear-gradient(150deg, #211538f2, #4329605c), url("/images/maluzinha/indigo.webp");
+  }
+
+  .maluzinha-profile h1 {
+    font-size: clamp(2.55rem, 11.5vw, 4.25rem);
+  }
+
+  .maluzinha-profile::after {
+    inset: .85rem;
+  }
+
+  .maluzinha-page .maluzinha-profile-link,
+  .maluzinha-profile .maluzinha-print {
+    padding-inline: .7rem;
+    font-size: .9rem;
+  }
+
+  .maluzinha-portrait {
+    width: min(87%, 19rem);
+  }
+
+  .maluzinha-curriculum-units {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .maluzinha-unit-cover {
+    min-height: auto;
+    aspect-ratio: 1.58;
+  }
+
+  .maluzinha-scene img {
+    aspect-ratio: 1.5;
+  }
+
+  .maluzinha-history-art {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .maluzinha-profile-language,
+  .maluzinha-profile-actions,
+  .maluzinha-lesson-kind,
+  .maluzinha-history-art,
+  .maluzinha-unit-cover img,
+  .maluzinha-scene {
+    display: none;
+  }
+
+  .maluzinha-portrait {
+    order: -1;
+    margin: 0;
+  }
+
+  .maluzinha-unit-links a span::after,
+  .maluzinha-unit-cover-copy span::after {
+    content: " · ";
+  }
+
+  .maluzinha-unit-cover-copy h3 {
+    display: inline;
+  }
+}

@@ -45,9 +45,30 @@ function RouteScrollManager() {
   useLayoutEffect(() => {
     const locationKey = createScrollKey(location);
     locationKeyRef.current = locationKey;
-    const savedPosition = navigationType === "POP" ? scrollPositions.get(locationKey) : 0;
+    const savedPosition = navigationType === "POP" ? scrollPositions.get(locationKey) : undefined;
     const frame = window.requestAnimationFrame(() => {
-      window.scrollTo(0, savedPosition ?? 0);
+      if (savedPosition !== undefined) {
+        window.scrollTo(0, savedPosition);
+        return;
+      }
+
+      const fragment = location.hash.slice(1);
+      let target = document.getElementById(fragment);
+      if (!target && fragment.includes("%")) {
+        try {
+          target = document.getElementById(decodeURIComponent(fragment));
+        } catch {
+          // Invalid escapes have no decoded target.
+        }
+      }
+
+      if (target) {
+        target.scrollIntoView();
+        if (target.hasAttribute("tabindex")) target.focus({ preventScroll: true });
+        return;
+      }
+
+      window.scrollTo(0, 0);
     });
 
     return () => {

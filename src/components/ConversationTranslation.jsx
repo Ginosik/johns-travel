@@ -21,7 +21,7 @@ function FormattedNoteText({ children, className }) {
   );
 }
 
-function ConversationTranslation({ detail, isNew, lessLabel = "Less", message, missingText, moreLabel = "More?", note, noteLabel, translation }) {
+function ConversationTranslation({ detail, isNew, lessLabel = "Less", message, missingText, moreLabel = "More?", note, noteLabel, translation, translationLanguage, transliteration, transliterationLabel }) {
   const [isDetailOpen, setIsDetailOpen] = useState(false);
   const showDetail = detail && isDetailOpen;
 
@@ -29,9 +29,15 @@ function ConversationTranslation({ detail, isNew, lessLabel = "Less", message, m
     <div className={`translation-line ${message.className}${isNew ? " is-new" : ""}`}>
       <strong>{message.speaker}</strong>
       {translation ? (
-        <p>{translation}</p>
+        <p className="translation-native" lang={translationLanguage}>{translation}</p>
       ) : (
         <p className="translation-missing" role="status">{missingText}</p>
+      )}
+      {transliteration && (
+        <div className="translation-note translation-transliteration">
+          <span>{transliterationLabel}</span>
+          <p lang="hi-Latn">{transliteration}</p>
+        </div>
       )}
       {note && (
         <div className="translation-note">

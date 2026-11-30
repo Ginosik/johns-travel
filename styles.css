@@ -614,6 +614,19 @@
       font-size: inherit;
     }
 
+    .speech .speech-text[lang="hi"],
+    .translation-line .translation-native[lang="hi"] {
+      font-family: "Noto Sans Devanagari", "Nirmala UI", Mangal, sans-serif;
+      font-size: 1.1rem;
+      line-height: 1.65;
+    }
+
+    .learning-direction {
+      margin: 0 14px 14px;
+      color: var(--muted);
+      font-size: .875rem;
+    }
+
     .translation-note-more {
       display: inline-flex;
       align-items: center;

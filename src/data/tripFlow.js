@@ -4,7 +4,8 @@ import { storyIdeas } from "./storyIdeas.js";
 export const tripFlowTypes = ["day", "location", "conversation", "audio", "draft"];
 export const tripFlowStatuses = ["planned", "written", "audio-needed", "recorded", "published"];
 
-const publishedDays = new Set(posts.map((post) => post.day));
+const tripPosts = posts.filter((post) => Number.isInteger(post.day));
+const publishedDays = new Set(tripPosts.map((post) => post.day));
 
 const plannedStories = storyIdeas.filter((idea) => !publishedDays.has(idea.day)).map((idea) => ({
   id: idea.id,
@@ -28,7 +29,7 @@ function buildGraphModel() {
   const nodes = [];
   const edges = [];
   const storyGroups = [
-    ...posts.map((post) => ({ kind: "published", post })),
+    ...tripPosts.map((post) => ({ kind: "published", post })),
     ...plannedStories.map((draft) => ({ kind: "draft", draft }))
   ];
 

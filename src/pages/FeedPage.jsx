@@ -4,6 +4,7 @@ import MarianaAvatar from "../components/mariana/MarianaAvatar.jsx";
 import PostPreview from "../components/PostPreview.jsx";
 import { feedTranslations } from "../data/feedTranslations.js";
 import { marianaContent } from "../data/marianaContent.js";
+import { maluzinha } from "../data/maluzinha.js";
 import { posts } from "../data/posts.js";
 import { useLanguage } from "../context/LanguageContext.jsx";
 
@@ -51,9 +52,9 @@ function FeedPage({ onOpenPost }) {
         <Link className="character-rail-item" to="/mariana" aria-label={marianaStrings.feedAria} data-tooltip="Mariana">
           <MarianaAvatar className="character-rail-avatar" />
         </Link>
-        <div className="character-rail-item is-coming-soon" role="button" aria-disabled="true" tabIndex="0" data-tooltip={language === "pt" ? "Em breve" : "Soon"}>
-          <span className="mystery-avatar" aria-hidden="true" />
-        </div>
+        <Link className="character-rail-item" to={maluzinha.href} aria-label={maluzinha.labels[language].openProfile} data-tooltip={maluzinha.name}>
+          <img src={maluzinha.avatar} alt="" width="384" height="384" />
+        </Link>
       </aside>
 
       <Link className="post-preview mariana-feed-preview" to="/mariana" aria-label={marianaStrings.feedAria}>

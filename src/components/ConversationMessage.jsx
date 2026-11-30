@@ -10,6 +10,7 @@ const ConversationMessage = forwardRef(function ConversationMessage({
   avatarSrc,
   isPlaying,
   message,
+  messageLanguage = "en",
   onPlay,
   wordTranslations
 }, ref) {
@@ -19,7 +20,7 @@ const ConversationMessage = forwardRef(function ConversationMessage({
       <div className="message-content">
         <div className="speech">
           <strong>{message.speaker}</strong>
-          <p><HoverableText text={message.text} translations={wordTranslations} /></p>
+          <p className="speech-text" lang={messageLanguage}><HoverableText text={message.text} translations={wordTranslations} /></p>
         </div>
         <button
           className={`message-play-button${isPlaying ? " is-playing" : ""} is-${audioStatus}`}

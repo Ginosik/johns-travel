@@ -4,12 +4,21 @@ import day1Cover from "../../assets/feed-day1-cover.jpg";
 import day3Cover from "../../assets/feed-day3-cover.jpg";
 import day4Cover from "../../assets/feed-day4-cover.jpg";
 import lagoaCover from "../../assets/feed-coast-mobile.jpg";
+import hindiCover from "../../assets/feed-cafe-mobile.jpg";
 import { createSpeakerSequenceAudioPathGetter } from "../utils/messageAudio.js";
 import { validatePosts } from "../utils/validatePosts.js";
 import { conversation, conversationLanguageNoteDetails, conversationLanguageNotes, conversationTranslations, day1Translations, wordTranslations } from "./day1Content.js";
 import { day2Conversation, day2ConversationLanguageNoteDetails, day2ConversationLanguageNotes, day2ConversationTranslations, day2Translations, day2WordTranslations } from "./day2Content.js";
 import { day3Conversation, day3ConversationLanguageNoteDetails, day3ConversationLanguageNotes, day3ConversationTranslations, day3Translations, day3WordTranslations } from "./day3Content.js";
 import { day4Conversation, day4ConversationLanguageNoteDetails, day4ConversationLanguageNotes, day4ConversationTranslations, day4Translations, day4WordTranslations } from "./day4Content.js";
+import {
+  hindi1Conversation,
+  hindi1ConversationTranslations,
+  hindi1MeaningNotes,
+  hindi1Translations,
+  hindi1Transliterations,
+  hindi1WordTranslations
+} from "./hindi1Content.js";
 
 const sharedAuthor = {
   name: "John",
@@ -40,6 +49,11 @@ const getDay3AudioPath = createSpeakerSequenceAudioPathGetter(
 const getDay4AudioPath = createSpeakerSequenceAudioPathGetter(
   day4Conversation,
   ({ message, paddedSequence }) => `/audio/day4/${message.speaker}-${paddedSequence}.mp3`
+);
+
+const getHindi1AudioPath = createSpeakerSequenceAudioPathGetter(
+  hindi1Conversation,
+  ({ message, paddedSequence }) => `/audio/hindi-1/${message.speaker}-${paddedSequence}.mp3`
 );
 
 export const posts = validatePosts([
@@ -199,6 +213,38 @@ export const posts = validatePosts([
       wordTranslations: day4WordTranslations,
       getAudioPath: getDay4AudioPath
     }
+  },
+  {
+    id: "hindi-1",
+    href: "/hindi/1",
+    type: "conversation",
+    status: "published",
+    location: { name: "New Delhi", region: "Delhi", country: "India" },
+    tags: ["Hindi", "beginner", "greetings", "introductions"],
+    tripLabel: "Hindi 1 - Meeting someone",
+    workflow: { writingStatus: "written", audioStatus: "generated" },
+    author: sharedAuthor,
+    feed: {
+      authorNameKey: "profileName",
+      ariaLabelKey: "hindi1PostAria",
+      copyKey: "hindi1PostCopy",
+      coverAltKey: "hindi1CoverAlt",
+      coverImage: hindiCover,
+      openLabelKey: "openPost",
+      subtitleKey: "hindi1PostSubtitle"
+    },
+    story: {
+      avatars: sharedAvatars,
+      chatLanguage: "hi",
+      conversation: hindi1Conversation,
+      conversationTranslations: hindi1ConversationTranslations,
+      getAudioPath: getHindi1AudioPath,
+      languageNotes: hindi1MeaningNotes,
+      translationLanguage: "hi",
+      translations: hindi1Translations,
+      transliterations: hindi1Transliterations,
+      wordTranslations: hindi1WordTranslations
+    }
   }
 ]);
 
@@ -211,7 +257,10 @@ export function getPostByPath(path) {
 }
 
 export function getPublishedPostNeighbors(postId) {
-  const publishedPosts = posts.filter((post) => post.status === "published");
+  const translationLanguage = getPostById(postId)?.story.translationLanguage;
+  const publishedPosts = posts.filter((post) => (
+    post.status === "published" && post.story.translationLanguage === translationLanguage
+  ));
   const postIndex = publishedPosts.findIndex((post) => post.id === postId);
 
   return {

@@ -64,7 +64,7 @@ export function validatePosts(posts) {
     const path = `posts[${postIndex}]`;
 
     addMissingValueError(errors, post.id, `${path}.id`);
-    addMissingValueError(errors, post.day, `${path}.day`);
+    if (!post.story?.chatLanguage) addMissingValueError(errors, post.day, `${path}.day`);
     addMissingValueError(errors, post.href, `${path}.href`);
     addMissingValueError(errors, post.type, `${path}.type`);
     addMissingValueError(errors, post.status, `${path}.status`);
@@ -102,7 +102,7 @@ export function validatePosts(posts) {
       errors.push(`${path}.story.conversation must contain at least one message`);
     } else {
       const conversationWordCount = countConversationWords(conversation);
-      if (conversationWordCount < MIN_CONVERSATION_WORDS) {
+      if (!post.story.chatLanguage && conversationWordCount < MIN_CONVERSATION_WORDS) {
         errors.push(`${path}.story.conversation has ${conversationWordCount} words; each conversation needs at least ${MIN_CONVERSATION_WORDS} words.`);
       }
 
@@ -113,6 +113,11 @@ export function validatePosts(posts) {
           errors.push(`${path}.story.avatars is missing speaker "${message.speaker}"`);
         }
       });
+    }
+
+    if (post.story?.transliterations !== undefined &&
+        !languageArrayMatchesConversation(post.story.transliterations, conversation)) {
+      errors.push(`${path}.story.transliterations must match the conversation length`);
     }
 
     if (!Array.isArray(translations) || translations.length !== conversation?.length) {

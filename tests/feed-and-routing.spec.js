@@ -21,7 +21,8 @@ const publishedStories = [
   { href: "/day/1", subtitle: pt.day1Subtitle, firstMessage: "Hello! How are you doing?" },
   { href: "/day/2", subtitle: pt.day2Subtitle, firstMessage: "I finally explored Lagoa da Concei\u00e7\u00e3o today, and I stayed there for most of the afternoon because the place felt alive." },
   { href: "/day/3", subtitle: pt.day3Subtitle, firstMessage: pt.day3FirstMessage },
-  { href: "/day/4", subtitle: pt.day4Subtitle, firstMessage: pt.day4FirstMessage }
+  { href: "/day/4", subtitle: pt.day4Subtitle, firstMessage: pt.day4FirstMessage },
+  { href: "/hindi/1", subtitle: "Hindi 1 - Conhecendo alguém", firstMessage: "नमस्ते! मेरा नाम जॉन है।" }
 ];
 
 test("renders the public story library in Portuguese by default", async ({ page }) => {
@@ -32,7 +33,7 @@ test("renders the public story library in Portuguese by default", async ({ page 
   await expect(page.locator('.character-rail')).toBeVisible();
   await expect(page.locator('.character-rail-item[href="/day/1"]')).toHaveAttribute("data-tooltip", "John");
   await expect(page.locator('.character-rail-item[href="/mariana"]')).toHaveAttribute("data-tooltip", "Mariana");
-  await expect(page.locator('.character-rail-item.is-coming-soon')).toHaveAttribute("data-tooltip", "Em breve");
+  await expect(page.locator('.character-rail-item[href="/maluzinha"]')).toHaveAttribute("data-tooltip", "Maluzinha");
   await expect(page.locator('.top-nav-link[href="/mariana"]')).toHaveCount(0);
   await expect(page.getByRole("button", { name: "English" })).toHaveAttribute("aria-pressed", "true");
 
@@ -49,10 +50,19 @@ for (const story of publishedStories) {
 
     await expect(page).toHaveURL(new RegExp(`${story.href.replaceAll("/", "\\/")}$`));
     await expect(page.getByText(story.subtitle, { exact: true })).toBeVisible();
-    await expect(page.getByText(story.firstMessage, { exact: true })).toBeVisible();
+    await expect(page.locator(".speech").getByText(story.firstMessage, { exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Continuar" })).toBeVisible();
   });
 }
+
+test("opens Hindi directly and reveals the original recording and transliteration", async ({ page }) => {
+  await page.goto("/hindi/1");
+  const recording = page.waitForResponse((response) => response.url().endsWith("/audio/hindi-1/John-01.mp3"));
+  await page.getByRole("button", { name: "Iniciar conversa" }).click();
+  expect((await recording).ok()).toBe(true);
+  await expect(page.locator('.speech-text[lang="hi"] .word[data-translation="hello"]')).toHaveText("नमस्ते!");
+  await expect(page.locator(".translation-transliteration")).toContainText("Namaste! Mera naam John hai.");
+});
 
 test("supports direct story visits, legacy redirects, and unknown stories", async ({ page }) => {
   await page.goto("/day/1");
@@ -132,6 +142,42 @@ test("provides data-driven previous and next story links", async ({ page }) => {
   await page.getByRole("link", { name: pt.nextStory }).click();
   await expect(page).toHaveURL(/\/day\/4$/);
   await expect(page.getByRole("link", { name: pt.previousStory })).toHaveAttribute("href", "/day/3");
+});
+
+test("opens and prints Maluzinha's Yoruba worksheet", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.print = () => document.body.setAttribute("data-printed", "yes");
+  });
+  await page.goto("/");
+  await page.getByRole("link", { name: "Abrir o perfil de Maluzinha e aprender iorubá" }).click();
+  await expect(page).toHaveURL("/maluzinha");
+  await expect(page.getByRole("heading", { name: "Maluzinha", exact: true })).toBeVisible();
+  const firstUnit = page.locator(".maluzinha-lesson").first();
+  await expect(page.locator(".maluzinha-curriculum-units").getByRole("link")).toHaveCount(9);
+  await expect(page.getByRole("navigation", { name: "Nesta lição", exact: true })).toHaveCount(6);
+  await firstUnit.getByRole("link", { name: "Tons, vogais e pontos sob as letras", exact: true }).click();
+  await expect(page).toHaveURL(/#greetings-tones$/);
+  await expect(page.locator("#greetings-tones")).toBeInViewport();
+  await expect(firstUnit.locator('[lang="yo"]').getByText("Ẹ káàárọ̀", { exact: true })).toBeVisible();
+  await expect(firstUnit.locator(".maluzinha-dialogue .maluzinha-turn")).toHaveCount(11);
+  await expect(page.getByRole("button", { name: /^Ouvir em iorubá:/ })).toHaveCount(45);
+  await expect(firstUnit.getByRole("button", { name: "Ouvir conversa completa" })).toBeVisible();
+  await expect(page.getByText("Meu nome é Maluzinha.", { exact: true })).toBeVisible();
+  await firstUnit.getByRole("button", { name: "Ocultar traduções" }).click();
+  await expect(page.getByText("Meu nome é Maluzinha.", { exact: true })).toBeHidden();
+  await expect(firstUnit.locator(".maluzinha-dialogue").getByText("Orúkọ mi ni Maluzinha.", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Imprimir lições" }).click();
+  await expect(page.locator("body")).toHaveAttribute("data-printed", "yes");
+  await page.getByRole("button", { name: "English" }).click();
+  await expect(page.getByRole("heading", { name: "Greetings in Yoruba" })).toBeVisible();
+  await page.emulateMedia({ media: "print" });
+  await expect(page.getByRole("button", { name: "Print lessons" })).toBeHidden();
+  await expect(page.getByRole("button", { name: /^Listen in Yoruba:/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Listen to the full conversation" })).toHaveCount(0);
+  await expect(page.locator(".topbar")).toBeHidden();
+  await expect(page.getByText("My name is Maluzinha.", { exact: true })).toBeVisible();
+  await expect(firstUnit.getByText("Name ___________________").first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Greetings in Yoruba" })).toBeVisible();
 });
 
 test("opens the Mariana Destrava practice section", async ({ page }) => {

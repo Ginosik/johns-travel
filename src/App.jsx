@@ -1,17 +1,18 @@
 import { useEffect, useState } from "react";
-import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { getPostById, getPostByPath, getPublishedPostNeighbors } from "./data/posts.js";
 import DayPostPage from "./pages/DayPostPage.jsx";
 import DevWordsPage from "./pages/DevWordsPage.jsx";
 import FeedPage from "./pages/FeedPage.jsx";
+import MaluzinhaPage from "./pages/MaluzinhaPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import MarianaPage from "./pages/MarianaPage.jsx";
 import TripMapPage from "./pages/TripMapPage.jsx";
 import { clearActiveAudio, setActiveAudio, stopActiveAudio } from "./utils/audioController.js";
 
 function StoryRoute({ initialPlayback }) {
-  const { dayNumber } = useParams();
-  const post = getPostByPath(`/day/${dayNumber}`);
+  const { pathname } = useLocation();
+  const post = getPostByPath(pathname.replace(/\/+$/, ""));
 
   if (!post) return <NotFoundPage />;
 
@@ -38,7 +39,8 @@ function App() {
     if (!initialPlayback) return;
 
     const playbackPost = getPostById(initialPlayback.postId);
-    if (location.pathname.startsWith("/day/") && playbackPost?.href !== location.pathname) {
+    const isStoryPath = location.pathname.startsWith("/day/") || location.pathname.startsWith("/hindi/");
+    if (isStoryPath && playbackPost?.href !== location.pathname) {
       setInitialPlayback(null);
     }
   }, [initialPlayback, location.pathname]);
@@ -70,7 +72,9 @@ function App() {
     <Routes>
       <Route path="/" element={<FeedPage onOpenPost={navigateToPost} />} />
       <Route path="/day/:dayNumber" element={<StoryRoute initialPlayback={initialPlayback} />} />
+      <Route path="/hindi/:lessonNumber" element={<StoryRoute initialPlayback={initialPlayback} />} />
       <Route path="/mariana" element={<MarianaPage />} />
+      <Route path="/maluzinha" element={<MaluzinhaPage />} />
       <Route path="/day1.html" element={<Navigate to="/day/1" replace />} />
       <Route path="/trip-map" element={<TripMapPage onOpenPost={navigateToPost} />} />
       <Route path="/dev/words" element={<DevWordsPage />} />
