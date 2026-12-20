@@ -2,6 +2,9 @@ import { useEffect, useState } from "react";
 import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { getPostById, getPostByPath, getPublishedPostNeighbors } from "./data/posts.js";
 import DayPostPage from "./pages/DayPostPage.jsx";
+import AdventuresPage from "./pages/AdventuresPage.jsx";
+import Ecos from "./pages/Ecos.jsx";
+import Mercado from "./pages/Mercado.jsx";
 import DevWordsPage from "./pages/DevWordsPage.jsx";
 import FeedPage from "./pages/FeedPage.jsx";
 import MaluzinhaPage from "./pages/MaluzinhaPage.jsx";
@@ -77,6 +80,9 @@ function App() {
       <Route path="/maluzinha" element={<MaluzinhaPage />} />
       <Route path="/day1.html" element={<Navigate to="/day/1" replace />} />
       <Route path="/trip-map" element={<TripMapPage onOpenPost={navigateToPost} />} />
+      <Route path="/aventuras" element={<AdventuresPage />} />
+      <Route path="/ecos" element={<Ecos />} />
+      <Route path="/mercado" element={<Mercado />} />
       <Route path="/dev/words" element={<DevWordsPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>

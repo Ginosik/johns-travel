@@ -1,0 +1,12 @@
+.ecos{background:#10221f;color:#f8edcf;min-height:100svh;padding:32px 20px;font:18px/1.45 Georgia,serif}
+.ecos section{max-width:480px;margin:auto}
+.ecos h1,.ecos h2{font:normal 36px/1.1 Georgia,serif;letter-spacing:-1px;margin:24px 0 10px}
+.ecos p{margin:10px 0 18px}
+.ecos a,.ecos summary{display:block;color:#ffcf8f;text-decoration:underline;cursor:pointer;padding:8px 0}
+.ecos-keys{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.ecos button{padding:14px 4px;border-radius:6px;border:1px solid #be985f;background:#1a3530;color:#ffe3b1;font-size:20px}
+.ecos button[aria-pressed=true],.ecos button:hover{background:#f6cb8a;color:#10221f}
+.ecos .ecos-end{width:100%;font-size:17px;margin-top:12px}
+.ecos aside{padding-bottom:32px}
+.ecos .ecos-note{padding:18px;margin:18px 0;background:#1a3530;border-left:3px solid #f6cb8a}
+.ecos .ecos-note small{color:#ffcf8f}

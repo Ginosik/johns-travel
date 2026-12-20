@@ -1,0 +1,17 @@
+.adventures{max-width:928px;margin:auto;padding:clamp(24px,6vw,70px) 20px;line-height:1.5}
+.adventures small{font:bold 12px Arial;text-transform:uppercase;letter-spacing:.13em;color:#7b4621}
+.adventures h1,.adventures h2{font:normal clamp(34px,5vw,54px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:10px 0}
+.adventures p{max-width:620px;margin:10px 0 19px}
+.adventures article{margin:30px 0 20px;background:#132320;color:#f5e9c9;border-radius:14px;overflow:hidden;display:grid;grid-template-columns:35% 1fr}
+.adventures img{width:100%;height:100%;object-fit:cover}
+.adventures article>div{padding:clamp(22px,4vw,42px)}
+.adventures article small,.adventures a{color:#ffcf88}
+.adventures h2{font-size:clamp(30px,4vw,40px)}
+.adventures .ad-play{display:inline-block;border-radius:6px;background:#ffcf88;color:#132320;text-decoration:none;padding:12px 18px;font-weight:bold}
+.adventures section{border-top:1px solid #ffffff40;margin-top:25px;padding-top:18px}
+.adventures section p{font-size:14px;margin:4px 0 12px}
+.adventures h3{font:normal 23px Georgia,serif;margin:0}
+.adventures nav{display:flex;gap:8px 17px;flex-wrap:wrap}
+.adventures nav a{font-size:15px;text-underline-offset:4px;padding:6px 0}
+.adventures summary{font-weight:bold;cursor:pointer}
+@media(max-width:650px){.adventures article{display:block}.adventures img{height:200px;object-position:center 56%}}

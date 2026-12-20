@@ -34,6 +34,7 @@ function FeedPage({ onOpenPost }) {
       onToggleLanguage={toggleLanguage}
       profileAvatar={profileAvatar}
       profileName="Conversante"
+      navLinks={[{ href: "/aventuras", label: language === "pt" ? "Aventuras" : "Adventures" }]}
       toggleLabel={strings.toggle}
     >
       <section className="feed-intro" aria-labelledby="feed-title">
@@ -70,6 +71,16 @@ function FeedPage({ onOpenPost }) {
           <span aria-hidden="true">Hindi</span>
         </Link>
       </aside>
+
+      <Link className="mercado-preview" to="/mercado">
+        <img src="/images/mercado.png" alt="" />
+        <div>
+          <small>{language === "pt" ? "Aventuras · Livro-jogo" : "Adventures · Gamebook"}</small>
+          <h2>O Mercado dos Ecos</h2>
+          <p>{language === "pt" ? "Ouça as pistas em iorubá e escolha seu caminho para encontrar sua irmã." : "Follow Yoruba audio clues to find your sister. Story in Portuguese."}</p>
+          <strong>{language === "pt" ? "Jogar agora" : "Play now"} →</strong>
+        </div>
+      </Link>
 
       <Link className="post-preview mariana-feed-preview" to="/mariana" aria-label={marianaStrings.feedAria}>
         <article className="post mariana-preview-card">
