@@ -1,17 +1,17 @@
-import { homeUnit, marketUnit } from "./maluzinhaUnits.js";
+import { homeUnit, marketUnit } from "./maiukaUnits.js";
 
-export function getMaluzinhaAudioPath(lessonId, clipId) {
-  return `/audio/maluzinha/${lessonId}/${clipId}.mp3`;
+export function getMaiukaAudioPath(lessonId, clipId) {
+  return `/audio/maiuka/${lessonId}/${clipId}.mp3`;
 }
 
-export const maluzinha = {
-  name: "Maluzinha",
-  avatar: "/images/maluzinha.webp",
-  href: "/maluzinha",
+export const maiuka = {
+  name: "Maiuka",
+  avatar: "/images/maiuka.webp",
+  href: "/maiuka",
   labels: {
     pt: {
-      openProfile: "Abrir o perfil de Maluzinha e aprender iorubá",
-      bio: "Aprenda iorubá com Maluzinha na escola, em casa e no mercado. Em cada unidade, ouça uma conversa, pratique a língua e leia um pouco de história.",
+      openProfile: "Abrir o perfil de Maiuka e aprender iorubá",
+      bio: "Aprenda iorubá com Maiuka na escola, em casa e no mercado. Em cada unidade, ouça uma conversa, pratique a língua e leia um pouco de história.",
       print: "Imprimir lições",
       curriculum: "Lições de iorubá",
       unit: "Unidade",
@@ -39,8 +39,8 @@ export const maluzinha = {
       drawPrompt: "Desenhe o sol da manhã ou da tarde. Depois, diga a saudação em iorubá que combina com seu desenho."
     },
     en: {
-      openProfile: "Open Maluzinha’s profile and learn Yoruba",
-      bio: "Learn Yoruba with Maluzinha at school, at home, and at the market. In each unit, listen to a conversation, practice the language, and read about its history.",
+      openProfile: "Open Maiuka’s profile and learn Yoruba",
+      bio: "Learn Yoruba with Maiuka at school, at home, and at the market. In each unit, listen to a conversation, practice the language, and read about its history.",
       print: "Print lessons",
       curriculum: "Yoruba lessons",
       unit: "Unit",
@@ -75,31 +75,31 @@ export const maluzinha = {
       title: { pt: "Saudações em iorubá", en: "Greetings in Yoruba" },
       conversationTitle: { pt: "Primeiro dia de aula", en: "First day of class" },
       setting: {
-        pt: "De manhã, Maluzinha chega à sala e encontra a professora pela primeira vez. Leia a conversa em voz alta. Depois, releia sem a tradução.",
-        en: "One morning, Maluzinha arrives in class and meets her teacher for the first time. Read the conversation aloud. Then read it again with the translations hidden."
+        pt: "De manhã, Maiuka chega à sala e encontra a professora pela primeira vez. Leia a conversa em voz alta. Depois, releia sem a tradução.",
+        en: "One morning, Maiuka arrives in class and meets her teacher for the first time. Read the conversation aloud. Then read it again with the translations hidden."
       },
       dialogue: [
-        { id: "morning-teacher", speaker: "maluzinha", yo: "Ẹ káàárọ̀, olùkọ́.", pt: "Bom dia, professora.", en: "Good morning, teacher." },
+        { id: "morning-teacher", speaker: "maiuka", yo: "Ẹ káàárọ̀, olùkọ́.", pt: "Bom dia, professora.", en: "Good morning, teacher." },
         { id: "morning-reply", speaker: "teacher", yo: "Káàárọ̀! Káàbọ̀.", pt: "Bom dia! Bem-vinda.", en: "Good morning! Welcome." },
-        { id: "thanks-welcome", speaker: "maluzinha", yo: "Ẹ ṣé.", pt: "Obrigada.", en: "Thank you." },
+        { id: "thanks-welcome", speaker: "maiuka", yo: "Ẹ ṣé.", pt: "Obrigada.", en: "Thank you." },
         { id: "how-are-you", speaker: "teacher", yo: "Báwo ni?", pt: "Como você está?", en: "How are you?" },
-        { id: "doing-well", speaker: "maluzinha", yo: "Dáadáa ni. Ẹ ṣé.", pt: "Estou bem. Obrigada.", en: "I’m well. Thank you." },
+        { id: "doing-well", speaker: "maiuka", yo: "Dáadáa ni. Ẹ ṣé.", pt: "Estou bem. Obrigada.", en: "I’m well. Thank you." },
         { id: "ask-name", speaker: "teacher", yo: "Kí ni orúkọ rẹ?", pt: "Qual é o seu nome?", en: "What’s your name?" },
-        { id: "give-name", speaker: "maluzinha", yo: "Orúkọ mi ni Maluzinha.", pt: "Meu nome é Maluzinha.", en: "My name is Maluzinha." },
-        { id: "sit-down", speaker: "teacher", yo: "Jòkó, Maluzinha.", pt: "Sente-se, Maluzinha.", en: "Sit down, Maluzinha." },
-        { id: "thanks-seat", speaker: "maluzinha", yo: "Ẹ ṣé, olùkọ́.", pt: "Obrigada, professora.", en: "Thank you, teacher." },
+        { id: "give-name", speaker: "maiuka", yo: "Orúkọ mi ni Maiuka.", pt: "Meu nome é Maiuka.", en: "My name is Maiuka." },
+        { id: "sit-down", speaker: "teacher", yo: "Jòkó, Maiuka.", pt: "Sente-se, Maiuka.", en: "Sit down, Maiuka." },
+        { id: "thanks-seat", speaker: "maiuka", yo: "Ẹ ṣé, olùkọ́.", pt: "Obrigada, professora.", en: "Thank you, teacher." },
         {
-          id: "goodbye-teacher", speaker: "maluzinha", yo: "Ó dàbọ̀, olùkọ́.", pt: "Até logo, professora.", en: "Goodbye, teacher.",
+          id: "goodbye-teacher", speaker: "maiuka", yo: "Ó dàbọ̀, olùkọ́.", pt: "Até logo, professora.", en: "Goodbye, teacher.",
           cue: { pt: "No fim da aula…", en: "At the end of class…" }
         },
-        { id: "goodbye-reply", speaker: "teacher", yo: "Ó dàbọ̀, Maluzinha.", pt: "Até logo, Maluzinha.", en: "Goodbye, Maluzinha." }
+        { id: "goodbye-reply", speaker: "teacher", yo: "Ó dàbọ̀, Maiuka.", pt: "Até logo, Maiuka.", en: "Goodbye, Maiuka." }
       ],
       comprehension: {
-        pt: ["A conversa começa de manhã ou à tarde? Que fala mostra isso?", "Em que momento Maluzinha diz o nome dela? Copie a fala."],
-        en: ["Does the conversation start in the morning or afternoon? Which line tells you?", "When does Maluzinha say her name? Copy that line."]
+        pt: ["A conversa começa de manhã ou à tarde? Que fala mostra isso?", "Em que momento Maiuka diz o nome dela? Copie a fala."],
+        en: ["Does the conversation start in the morning or afternoon? Which line tells you?", "When does Maiuka say her name? Copy that line."]
       },
       reading: [
-        { yo: "Ẹ káàárọ̀, olùkọ́. Orúkọ mi ni Maluzinha.", pt: "Bom dia, professora. Meu nome é Maluzinha.", en: "Good morning, teacher. My name is Maluzinha." },
+        { yo: "Ẹ káàárọ̀, olùkọ́. Orúkọ mi ni Maiuka.", pt: "Bom dia, professora. Meu nome é Maiuka.", en: "Good morning, teacher. My name is Maiuka." },
         { yo: "Dáadáa ni. Ẹ ṣé, olùkọ́.", pt: "Estou bem. Obrigada, professora.", en: "I’m well. Thank you, teacher." }
       ],
       history: {

@@ -4,7 +4,7 @@ import { mkdir, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { loadEnvFile } from "node:process";
 import { parseArgs } from "node:util";
-import { getMaluzinhaAudioPath, maluzinha } from "../src/data/maluzinha.js";
+import { getMaiukaAudioPath, maiuka } from "../src/data/maiuka.js";
 
 const { values: options } = parseArgs({ options: {
   env: { type: "string", default: ".env" },
@@ -16,19 +16,19 @@ const { values: options } = parseArgs({ options: {
 if (existsSync(options.env)) loadEnvFile(options.env);
 
 const apiKey = process.env.ELEVENLABS_API_KEY;
-const modelId = process.env.ELEVENLABS_MALUZINHA_MODEL_ID || "eleven_v4";
+const modelId = process.env.ELEVENLABS_MAIUKA_MODEL_ID || "eleven_v4";
 const voiceIds = {
-  maluzinha: process.env.ELEVENLABS_VOICE_MALUZINHA || "dvbL7qkNGZY1IqPGZAjM", // Elowen
-  teacher: process.env.ELEVENLABS_VOICE_MALUZINHA_TEACHER || "OZ0L6eISlOejga3XjDFt" // Talia
+  maiuka: process.env.ELEVENLABS_VOICE_MAIUKA || "dvbL7qkNGZY1IqPGZAjM", // Elowen
+  teacher: process.env.ELEVENLABS_VOICE_MAIUKA_TEACHER || "OZ0L6eISlOejga3XjDFt" // Talia
 };
 
-const jobs = maluzinha.lessons.flatMap((lesson) => [
+const jobs = maiuka.lessons.flatMap((lesson) => [
   ...lesson.dialogue.map((line) => ({ id: line.id, speaker: line.speaker, text: line.yo })),
   ...lesson.phrases.map((phrase) => ({ id: phrase.id, speaker: "teacher", text: phrase.yoruba }))
-].map((job) => ({ ...job, filePath: join("public", getMaluzinhaAudioPath(lesson.id, job.id)) })));
+].map((job) => ({ ...job, filePath: join("public", getMaiukaAudioPath(lesson.id, job.id)) })));
 const selectedJobs = jobs.filter((job) => !options.clip || job.id === options.clip);
 
-if (!selectedJobs.length) throw new Error(`No Maluzinha clip matched "${options.clip}".`);
+if (!selectedJobs.length) throw new Error(`No Maiuka clip matched "${options.clip}".`);
 if (!options["dry-run"] && !apiKey) throw new Error("Set ELEVENLABS_API_KEY in the local .env file.");
 
 async function generateClip(job) {

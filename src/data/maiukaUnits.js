@@ -15,20 +15,20 @@ export const homeUnit = {
   unitTitle: bilingual("Em casa", "At home"),
   conversationTitle: bilingual("Uma visita à vovó", "A visit to Grandma"),
   title: bilingual("Como está a família?", "How is the family?"),
-  setting: bilingual("Depois da escola, Maluzinha visita a avó. Elas perguntam pela família e conversam antes do lanche.", "After school, Maluzinha visits Grandma. They ask about the family and talk before having a snack."),
+  setting: bilingual("Depois da escola, Maiuka visita a avó. Elas perguntam pela família e conversam antes do lanche.", "After school, Maiuka visits Grandma. They ask about the family and talk before having a snack."),
   speakers: { teacher: bilingual("Vovó", "Grandma") },
   dialogue: [
-    line("afternoon", "maluzinha", "Ẹ káàsán.", "Boa tarde.", "Good afternoon."),
-    line("welcome", "teacher", "Káàbọ̀, Maluzinha.", "Bem-vinda, Maluzinha.", "Welcome, Maluzinha."),
-    line("thanks", "maluzinha", "Ẹ ṣé.", "Obrigada.", "Thank you."),
+    line("afternoon", "maiuka", "Ẹ káàsán.", "Boa tarde.", "Good afternoon."),
+    line("welcome", "teacher", "Káàbọ̀, Maiuka.", "Bem-vinda, Maiuka.", "Welcome, Maiuka."),
+    line("thanks", "maiuka", "Ẹ ṣé.", "Obrigada.", "Thank you."),
     line("how-are-you", "teacher", "Ṣé àlàáfíà ni?", "Está tudo bem?", "Is everything all right?"),
-    line("doing-well", "maluzinha", "Dáadáa ni.", "Estou bem.", "I’m well."),
+    line("doing-well", "maiuka", "Dáadáa ni.", "Estou bem.", "I’m well."),
     line("ask-mother", "teacher", "Màmá ńkọ́?", "E sua mãe, como está?", "And how is your mother?"),
-    line("mother-fine", "maluzinha", "Wọ́n wà.", "Ela está bem.", "She’s well."),
-    line("take-a-seat", "teacher", "Jòkó, Maluzinha.", "Sente-se, Maluzinha.", "Sit down, Maluzinha."),
-    line("want-water", "maluzinha", "Mo fẹ́ omi, ẹ jọ̀wọ́.", "Quero água, por favor.", "I’d like some water, please.")
+    line("mother-fine", "maiuka", "Wọ́n wà.", "Ela está bem.", "She’s well."),
+    line("take-a-seat", "teacher", "Jòkó, Maiuka.", "Sente-se, Maiuka.", "Sit down, Maiuka."),
+    line("want-water", "maiuka", "Mo fẹ́ omi, ẹ jọ̀wọ́.", "Quero água, por favor.", "I’d like some water, please.")
   ],
-  comprehension: bilingual(["Que saudação mostra que já passou do meio-dia?", "Por quem a avó pergunta? O que Maluzinha quer beber?"], ["Which greeting tells you it’s past noon?", "Who does Grandma ask about? What does Maluzinha want to drink?"]),
+  comprehension: bilingual(["Que saudação mostra que já passou do meio-dia?", "Por quem a avó pergunta? O que Maiuka quer beber?"], ["Which greeting tells you it’s past noon?", "Who does Grandma ask about? What does Maiuka want to drink?"]),
   rolePlay: bilingual("Em dupla, encenem uma visita e troquem Màmá por Bàbá na pergunta.", "In pairs, act out a visit and substitute Bàbá for Màmá in the question."),
   reading: [
     { yo: "Ẹ káàsán! Màmá ńkọ́? Wọ́n wà.", pt: "Boa tarde! E a mãe, como está? Ela está bem.", en: "Good afternoon! And how is Mother? She’s well." },
@@ -36,7 +36,7 @@ export const homeUnit = {
   ],
   notes: [
     bilingual("Depois de um nome, ńkọ́ devolve a atenção àquela pessoa. Màmá ńkọ́? e Bàbá ńkọ́? perguntam pela mãe e pelo pai.", "After a name, ńkọ́ turns attention to that person. Màmá ńkọ́? and Bàbá ńkọ́? ask about Mother and Father."),
-    bilingual("Wọ́n pode marcar respeito quando se fala de uma pessoa mais velha. Nesta cena, refere-se à mãe de Maluzinha.", "Wọ́n can mark respect for an older person. Here it refers to Maluzinha’s mother."),
+    bilingual("Wọ́n pode marcar respeito quando se fala de uma pessoa mais velha. Nesta cena, refere-se à mãe de Maiuka.", "Wọ́n can mark respect for an older person. Here it refers to Maiuka’s mother."),
     bilingual("Em Mo fẹ́ omi, Mo significa ‘eu’, fẹ́ significa ‘querer’ e omi significa ‘água’.", "In Mo fẹ́ omi, Mo means ‘I’, fẹ́ means ‘want’, and omi means ‘water’.")
   ],
   phrases: [
@@ -62,19 +62,19 @@ export const marketUnit = {
   unitTitle: bilingual("No mercado", "At the market"),
   conversationTitle: bilingual("Milho na feira", "Corn at the market"),
   title: bilingual("Como pedir e perguntar o preço", "How to ask for something and its price"),
-  setting: bilingual("Maluzinha chega à banca de uma feirante com a avó. Ela cumprimenta a vendedora e pergunta quanto custa o milho.", "Maluzinha visits a market stall with Grandma. She greets the seller and asks how much the corn costs."),
+  setting: bilingual("Maiuka chega à banca de uma feirante com a avó. Ela cumprimenta a vendedora e pergunta quanto custa o milho.", "Maiuka visits a market stall with Grandma. She greets the seller and asks how much the corn costs."),
   speakers: { teacher: bilingual("Feirante", "Market seller") },
   dialogue: [
-    line("afternoon", "maluzinha", "Ẹ káàsán.", "Boa tarde.", "Good afternoon."),
+    line("afternoon", "maiuka", "Ẹ káàsán.", "Boa tarde.", "Good afternoon."),
     line("welcome", "teacher", "Káàsán. Káàbọ̀!", "Boa tarde. Bem-vinda!", "Good afternoon. Welcome!"),
-    line("want-corn", "maluzinha", "Mo fẹ́ ra àgbàdo.", "Quero comprar milho.", "I’d like to buy corn."),
+    line("want-corn", "maiuka", "Mo fẹ́ ra àgbàdo.", "Quero comprar milho.", "I’d like to buy corn."),
     line("here-it-is", "teacher", "Àgbàdo nìyí.", "Aqui está o milho.", "Here is the corn."),
-    line("price", "maluzinha", "Ẹ jọ̀wọ́, ẹlòó ni?", "Por favor, quanto custa?", "How much is it, please?"),
+    line("price", "maiuka", "Ẹ jọ̀wọ́, ẹlòó ni?", "Por favor, quanto custa?", "How much is it, please?"),
     line("price-reply", "teacher", "Náírà ọgọ́rùn-ún ni.", "Custa cem nairas.", "It costs one hundred naira."),
-    line("thanks", "maluzinha", "Ẹ ṣé. Ó dàbọ̀.", "Obrigada. Até logo.", "Thank you. Goodbye."),
-    line("goodbye", "teacher", "Ó dàbọ̀, Maluzinha.", "Até logo, Maluzinha.", "Goodbye, Maluzinha.")
+    line("thanks", "maiuka", "Ẹ ṣé. Ó dàbọ̀.", "Obrigada. Até logo.", "Thank you. Goodbye."),
+    line("goodbye", "teacher", "Ó dàbọ̀, Maiuka.", "Até logo, Maiuka.", "Goodbye, Maiuka.")
   ],
-  comprehension: bilingual(["Que alimento Maluzinha quer comprar?", "Copie a pergunta que ela faz antes de ouvir o preço."], ["What food does Maluzinha want to buy?", "Copy the question she asks before hearing the price."]),
+  comprehension: bilingual(["Que alimento Maiuka quer comprar?", "Copie a pergunta que ela faz antes de ouvir o preço."], ["What food does Maiuka want to buy?", "Copy the question she asks before hearing the price."]),
   rolePlay: bilingual("Montem uma banca de brincadeira. Uma pessoa pede milho ou banana e a outra responde com um preço imaginário.", "Set up a pretend stall. One person asks for corn or a banana and the other gives a made-up price."),
   reading: [
     { yo: "Mo fẹ́ ra àgbàdo. Ẹ jọ̀wọ́, ẹlòó ni?", pt: "Quero comprar milho. Por favor, quanto custa?", en: "I’d like to buy corn. How much is it, please?" },

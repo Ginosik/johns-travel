@@ -25,8 +25,8 @@ export function StudyIndex({ language, prefix, study, contents = study.sections 
   const labels = studyLabels[language];
 
   return (
-    <div className="maluzinha-study-overview">
-      <nav className="maluzinha-study-index" aria-labelledby={`${prefix}-index`}>
+    <div className="maiuka-study-overview">
+      <nav className="maiuka-study-index" aria-labelledby={`${prefix}-index`}>
         <h3 id={`${prefix}-index`}>{labels.index}</h3>
         <ol>
           {contents.map((section) => (
@@ -34,7 +34,7 @@ export function StudyIndex({ language, prefix, study, contents = study.sections 
           ))}
         </ol>
       </nav>
-      <div className="maluzinha-study-plan">
+      <div className="maiuka-study-plan">
         <h3>{labels.objective}</h3>
         <p>{study.objective[language]}</p>
         <h3>{labels.sessions}</h3>
@@ -48,7 +48,7 @@ export function StudyIndex({ language, prefix, study, contents = study.sections 
 
 function StudyTable({ language, table }) {
   return (
-    <table className="maluzinha-study-table">
+    <table className="maiuka-study-table">
       <caption>{table.caption[language]}</caption>
       <thead><tr>{table.headers.map((heading) => <th scope="col" key={heading.en}>{heading[language]}</th>)}</tr></thead>
       <tbody>
@@ -67,25 +67,25 @@ export function StudySections({ language, prefix, sections }) {
   const labels = studyLabels[language];
 
   return (
-    <div className="maluzinha-study-sections">
+    <div className="maiuka-study-sections">
       {sections.map((section) => (
-        <section className="maluzinha-study-section" aria-labelledby={`${prefix}-${section.id}`} key={section.id}>
+        <section className="maiuka-study-section" aria-labelledby={`${prefix}-${section.id}`} key={section.id}>
           <h3 id={`${prefix}-${section.id}`} tabIndex={-1}>{section.title[language]}</h3>
           {section.paragraphs.map((paragraph) => <p key={paragraph.en}>{paragraph[language]}</p>)}
           {section.table && <StudyTable language={language} table={section.table} />}
           {section.tasks && (
-            <div className="maluzinha-study-practice">
+            <div className="maiuka-study-practice">
               <h4>{labels.tasks}</h4>
               <ul>{section.tasks.map((task) => <li key={task.en}>{task[language]}</li>)}</ul>
             </div>
           )}
           {section.answer && (
             <>
-              <details className="maluzinha-study-answer">
+              <details className="maiuka-study-answer">
                 <summary>{labels.answer}</summary>
                 <p>{section.answer[language]}</p>
               </details>
-              <p className="maluzinha-printed-answer"><strong>{labels.answer}.</strong> {section.answer[language]}</p>
+              <p className="maiuka-printed-answer"><strong>{labels.answer}.</strong> {section.answer[language]}</p>
             </>
           )}
         </section>
@@ -98,12 +98,12 @@ export function StudySources({ language, sources }) {
   const labels = studyLabels[language];
 
   return (
-    <footer className="maluzinha-study-sources">
+    <footer className="maiuka-study-sources">
       <h3>{labels.sources}</h3>
       <ul>
         {sources.map((source) => <li key={source.url}><a href={source.url}>{source.label}</a></li>)}
       </ul>
-      <Link className="maluzinha-course-return" to="#maluzinha-curriculum-title">{labels.back}</Link>
+      <Link className="maiuka-course-return" to="#maiuka-curriculum-title">{labels.back}</Link>
     </footer>
   );
 }

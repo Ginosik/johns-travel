@@ -4,7 +4,7 @@ import MarianaAvatar from "../components/mariana/MarianaAvatar.jsx";
 import PostPreview from "../components/PostPreview.jsx";
 import { feedTranslations } from "../data/feedTranslations.js";
 import { marianaContent } from "../data/marianaContent.js";
-import { maluzinha } from "../data/maluzinha.js";
+import { maiuka } from "../data/maiuka.js";
 import { getPostById, posts } from "../data/posts.js";
 import { useLanguage } from "../context/LanguageContext.jsx";
 
@@ -55,8 +55,8 @@ function FeedPage({ onOpenPost }) {
         <Link className="character-rail-item" to="/mariana" aria-label={marianaStrings.feedAria} data-tooltip="Mariana">
           <MarianaAvatar className="character-rail-avatar" />
         </Link>
-        <Link className="character-rail-item" to={maluzinha.href} aria-label={maluzinha.labels[language].openProfile} data-tooltip={maluzinha.name}>
-          <img src={maluzinha.avatar} alt="" width="384" height="384" />
+        <Link className="character-rail-item" to={maiuka.href} aria-label={maiuka.labels[language].openProfile} data-tooltip={maiuka.name}>
+          <img src={maiuka.avatar} alt="" width="384" height="384" />
         </Link>
         <Link
           className="character-rail-item hindi-pair"
