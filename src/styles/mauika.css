@@ -1,35 +1,35 @@
-body:has(.maiuka-page) {
+body:has(.mauika-page) {
   background-color: #eee9df;
   background-image: radial-gradient(circle at 2px 2px, #283c6422 1px, transparent 1.5px);
   background-size: 13px 13px;
 }
 
-.maiuka-page {
-  --maiuka-ink: #212b3e;
-  --maiuka-accent: #253e72;
-  --maiuka-border: #d4d9e4;
-  --maiuka-wash: #edf1f7;
-  --maiuka-weave: #274273;
-  --maiuka-thread: #bd8b40;
-  --maiuka-paper: #fffdf8;
-  --maiuka-band: radial-gradient(circle at 4px 4px, #f5ecd1 1px, transparent 2px) 0 0 / 10px 10px,
-    repeating-linear-gradient(90deg, var(--maiuka-weave) 0 32px, var(--maiuka-thread) 32px 36px, var(--maiuka-weave) 36px 40px, #f2e7c7 40px 42px);
+.mauika-page {
+  --mauika-ink: #212b3e;
+  --mauika-accent: #253e72;
+  --mauika-border: #d4d9e4;
+  --mauika-wash: #edf1f7;
+  --mauika-weave: #274273;
+  --mauika-thread: #bd8b40;
+  --mauika-paper: #fffdf8;
+  --mauika-band: radial-gradient(circle at 4px 4px, #f5ecd1 1px, transparent 2px) 0 0 / 10px 10px,
+    repeating-linear-gradient(90deg, var(--mauika-weave) 0 32px, var(--mauika-thread) 32px 36px, var(--mauika-weave) 36px 40px, #f2e7c7 40px 42px);
   display: grid;
   gap: 1.35rem;
-  color: var(--maiuka-ink);
+  color: var(--mauika-ink);
 }
 
-.maiuka-page a {
-  color: var(--maiuka-accent);
+.mauika-page a {
+  color: var(--mauika-accent);
   text-underline-offset: .18em;
 }
 
-.maiuka-page :is(a, button, summary):focus-visible {
+.mauika-page :is(a, button, summary):focus-visible {
   outline: 3px solid #a95a23;
   outline-offset: 3px;
 }
 
-.maiuka-avatar {
+.mauika-avatar {
   display: block;
   width: clamp(4.25rem, 16vw, 8.5rem);
   height: auto;
@@ -40,278 +40,278 @@ body:has(.maiuka-page) {
   flex-shrink: 0;
 }
 
-.maiuka-profile,
-.maiuka-curriculum,
-.maiuka-conversation,
-.maiuka-worksheet {
+.mauika-profile,
+.mauika-curriculum,
+.mauika-conversation,
+.mauika-worksheet {
   position: relative;
   min-width: 0;
   padding: clamp(1.15rem, 4vw, 2rem);
-  border: 1px solid var(--maiuka-border);
+  border: 1px solid var(--mauika-border);
   border-radius: .75rem;
   box-shadow: 0 3px 16px #26304712;
 }
 
-.maiuka-profile::before,
-.maiuka-curriculum::before,
-.maiuka-conversation::before,
-.maiuka-worksheet::before {
+.mauika-profile::before,
+.mauika-curriculum::before,
+.mauika-conversation::before,
+.mauika-worksheet::before {
   position: absolute;
   inset: 0 0 auto;
   height: .55rem;
   border-radius: .7rem .7rem 0 0;
-  background: var(--maiuka-band);
+  background: var(--mauika-band);
   content: "";
 }
 
-.maiuka-profile {
+.mauika-profile {
   display: flex;
   align-items: center;
   gap: 1rem;
   background: linear-gradient(120deg, #e8edf7, #faf4e6 73%);
 }
 
-.maiuka-curriculum {
-  background: var(--maiuka-paper);
+.mauika-curriculum {
+  background: var(--mauika-paper);
 }
 
-.maiuka-curriculum-units {
+.mauika-curriculum-units {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   gap: 1rem;
   margin-top: .75rem;
 }
 
-.maiuka-curriculum ul {
+.mauika-curriculum ul {
   margin: .35rem 0 0;
   padding-inline-start: 1.2rem;
 }
 
-.maiuka-curriculum li + li {
+.mauika-curriculum li + li {
   margin-top: .35rem;
 }
 
-.maiuka-curriculum-units > section {
+.mauika-curriculum-units > section {
   padding: .85rem;
-  border-block-start: .25rem solid var(--maiuka-thread);
-  background: var(--maiuka-wash);
+  border-block-start: .25rem solid var(--mauika-thread);
+  background: var(--mauika-wash);
   border-radius: .35rem;
 }
 
-.maiuka-curriculum-duration {
+.mauika-curriculum-duration {
   font-weight: 700;
 }
 
-.maiuka-page .maiuka-textile-credit {
+.mauika-page .mauika-textile-credit {
   margin-top: 1rem;
-  border-block-start: 1px solid var(--maiuka-border);
+  border-block-start: 1px solid var(--mauika-border);
   padding-block-start: .65rem;
   font-size: .9em;
 }
 
-.maiuka-page :is(h2, h3)[id] {
+.mauika-page :is(h2, h3)[id] {
   scroll-margin-top: 5rem;
 }
 
-.maiuka-text-reading {
-  border-inline-start: .2rem solid var(--maiuka-border);
+.mauika-text-reading {
+  border-inline-start: .2rem solid var(--mauika-border);
   padding-inline-start: .75rem;
 }
 
-.maiuka-page h1,
-.maiuka-page h2,
-.maiuka-page h3,
-.maiuka-page p {
+.mauika-page h1,
+.mauika-page h2,
+.mauika-page h3,
+.mauika-page p {
   margin: 0;
 }
 
-.maiuka-page p {
+.mauika-page p {
   margin-top: .4rem;
   line-height: 1.65;
 }
 
-.maiuka-page h2 {
+.mauika-page h2 {
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(1.55rem, 4vw, 2.3rem);
   line-height: 1.14;
 }
 
-.maiuka-page h1 {
+.mauika-page h1 {
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(1.8rem, 6vw, 3.2rem);
   line-height: 1.08;
 }
 
-.maiuka-print {
+.mauika-print {
   justify-self: start;
   border: 0;
   border-radius: .55rem;
   padding: .7rem 1rem;
   color: white;
-  background: var(--maiuka-accent);
+  background: var(--mauika-accent);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
 }
 
-.maiuka-lesson,
-.maiuka-conversation,
-.maiuka-worksheet {
+.mauika-lesson,
+.mauika-conversation,
+.mauika-worksheet {
   display: grid;
   gap: 1.15rem;
 }
 
-.maiuka-conversation,
-.maiuka-worksheet {
-  background: var(--maiuka-paper);
+.mauika-conversation,
+.mauika-worksheet {
+  background: var(--mauika-paper);
 }
 
-.maiuka-lesson[data-unit="home"] {
-  --maiuka-accent: #1c564f;
-  --maiuka-weave: #245b56;
-  --maiuka-thread: #ba8351;
-  --maiuka-wash: #eaf2ed;
+.mauika-lesson[data-unit="home"] {
+  --mauika-accent: #1c564f;
+  --mauika-weave: #245b56;
+  --mauika-thread: #ba8351;
+  --mauika-wash: #eaf2ed;
 }
 
-.maiuka-lesson[data-unit="market"] {
-  --maiuka-accent: #713d26;
-  --maiuka-weave: #69452d;
-  --maiuka-thread: #bc9150;
-  --maiuka-wash: #f6ede0;
+.mauika-lesson[data-unit="market"] {
+  --mauika-accent: #713d26;
+  --mauika-weave: #69452d;
+  --mauika-thread: #bc9150;
+  --mauika-wash: #f6ede0;
 }
 
-.maiuka-dialogue-guide,
-.maiuka-history-copy {
+.mauika-dialogue-guide,
+.mauika-history-copy {
   padding: .65rem .85rem;
-  border-inline-start: .2rem solid var(--maiuka-thread);
-  background: var(--maiuka-wash);
+  border-inline-start: .2rem solid var(--mauika-thread);
+  background: var(--mauika-wash);
 }
 
-.maiuka-study-overview {
+.mauika-study-overview {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: 1rem;
 }
 
-.maiuka-study-index,
-.maiuka-study-plan {
+.mauika-study-index,
+.mauika-study-plan {
   padding: .9rem 1rem;
-  border: 1px solid var(--maiuka-border);
+  border: 1px solid var(--mauika-border);
   border-radius: .4rem;
-  background: var(--maiuka-wash);
+  background: var(--mauika-wash);
 }
 
-.maiuka-study-plan h3:not(:first-child) {
+.mauika-study-plan h3:not(:first-child) {
   margin-top: .7rem;
 }
 
-.maiuka-study-overview ol,
-.maiuka-study-practice ul,
-.maiuka-study-sources ul {
+.mauika-study-overview ol,
+.mauika-study-practice ul,
+.mauika-study-sources ul {
   margin: .4rem 0 0;
   padding-inline-start: 1.3rem;
 }
 
-.maiuka-study-overview li + li,
-.maiuka-study-sources li + li {
+.mauika-study-overview li + li,
+.mauika-study-sources li + li {
   margin-top: .3em;
 }
 
-.maiuka-study-section {
+.mauika-study-section {
   margin-block: 1.15rem;
   padding-block-start: .95rem;
-  border-block-start: 1px solid var(--maiuka-border);
+  border-block-start: 1px solid var(--mauika-border);
 }
 
-.maiuka-study-section h3 {
-  color: var(--maiuka-accent);
+.mauika-study-section h3 {
+  color: var(--mauika-accent);
 }
 
-.maiuka-page .maiuka-study-section p + p {
+.mauika-page .mauika-study-section p + p {
   margin-top: .75rem;
 }
 
-.maiuka-study-practice {
+.mauika-study-practice {
   margin-block-start: .8rem;
   padding: .65rem .8rem;
-  border-inline-start: .2rem solid var(--maiuka-thread);
-  background: var(--maiuka-wash);
+  border-inline-start: .2rem solid var(--mauika-thread);
+  background: var(--mauika-wash);
 }
 
-.maiuka-study-practice h4 {
+.mauika-study-practice h4 {
   margin: 0;
 }
 
-.maiuka-study-table {
+.mauika-study-table {
   width: 100%;
   margin-top: .9rem;
   border-collapse: collapse;
   font-size: .92em;
 }
 
-.maiuka-study-table caption {
+.mauika-study-table caption {
   margin-bottom: .35rem;
   text-align: start;
-  color: var(--maiuka-accent);
+  color: var(--mauika-accent);
   font-weight: 700;
 }
 
-.maiuka-study-table :is(th, td) {
-  border: 1px solid var(--maiuka-border);
+.mauika-study-table :is(th, td) {
+  border: 1px solid var(--mauika-border);
   padding: .42rem .6rem;
   text-align: start;
   vertical-align: top;
   overflow-wrap: anywhere;
 }
 
-.maiuka-study-table thead {
-  background: var(--maiuka-wash);
+.mauika-study-table thead {
+  background: var(--mauika-wash);
 }
 
-.maiuka-study-answer {
+.mauika-study-answer {
   margin-top: .65rem;
 }
 
-.maiuka-study-answer summary {
+.mauika-study-answer summary {
   width: fit-content;
-  color: var(--maiuka-accent);
+  color: var(--mauika-accent);
   font-weight: 700;
   cursor: pointer;
 }
 
-.maiuka-study-sources {
+.mauika-study-sources {
   padding-top: .75rem;
-  border-top: 1px solid var(--maiuka-border);
+  border-top: 1px solid var(--mauika-border);
   overflow-wrap: anywhere;
 }
 
-.maiuka-course-return {
+.mauika-course-return {
   display: inline-block;
   margin-top: .8rem;
 }
 
-.maiuka-printed-answer {
+.mauika-printed-answer {
   display: none;
 }
 
-.maiuka-conversation-actions {
+.mauika-conversation-actions {
   display: flex;
   flex-wrap: wrap;
   gap: .5rem;
 }
 
-.maiuka-translation-toggle {
+.mauika-translation-toggle {
   padding: .5rem .75rem;
-  border: 1px solid var(--maiuka-border);
+  border: 1px solid var(--mauika-border);
   border-radius: .5rem;
   background: white;
-  color: var(--maiuka-accent);
+  color: var(--mauika-accent);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
 }
 
-.maiuka-dialogue {
+.mauika-dialogue {
   display: grid;
   gap: .6rem;
   margin: 0;
@@ -319,46 +319,46 @@ body:has(.maiuka-page) {
   list-style: none;
 }
 
-.maiuka-turn {
+.mauika-turn {
   width: fit-content;
   max-width: 90%;
   padding: .55rem .8rem;
   border-radius: .75rem;
-  background: var(--maiuka-wash);
-  border-inline-start: .2rem solid var(--maiuka-thread);
+  background: var(--mauika-wash);
+  border-inline-start: .2rem solid var(--mauika-thread);
 }
 
-.maiuka-turn.teacher {
+.mauika-turn.teacher {
   margin-inline-start: auto;
   background: #f4eee5;
   border-inline-start: 0;
-  border-inline-end: .2rem solid var(--maiuka-weave);
+  border-inline-end: .2rem solid var(--mauika-weave);
 }
 
-.maiuka-speaker {
-  color: var(--maiuka-accent);
+.mauika-speaker {
+  color: var(--mauika-accent);
   font-size: .82em;
 }
 
-.maiuka-turn p {
+.mauika-turn p {
   margin-top: .1rem;
 }
 
-.maiuka-turn [lang="yo"] {
+.mauika-turn [lang="yo"] {
   font-size: 1.1em;
   font-weight: 700;
 }
 
-.maiuka-translation {
+.mauika-translation {
   color: #51465d;
   font-size: .94em;
 }
 
-.maiuka-translation.is-hidden {
+.mauika-translation.is-hidden {
   display: none;
 }
 
-.maiuka-audio {
+.mauika-audio {
   display: flex;
   align-items: center;
   gap: .4rem;
@@ -366,66 +366,66 @@ body:has(.maiuka-page) {
   font-size: .82em;
 }
 
-.maiuka-page .maiuka-scene-cue {
+.mauika-page .mauika-scene-cue {
   margin: .35rem 0 .55rem;
   text-align: center;
   font-style: italic;
 }
 
-.maiuka-notes {
+.mauika-notes {
   margin: .5rem 0 0;
   padding-inline-start: 1.25rem;
 }
 
-.maiuka-notes li + li {
+.mauika-notes li + li {
   margin-top: .35rem;
 }
 
-.maiuka-answers summary {
+.mauika-answers summary {
   width: fit-content;
-  color: var(--maiuka-accent);
+  color: var(--mauika-accent);
   cursor: pointer;
 }
 
-.maiuka-print-fields {
+.mauika-print-fields {
   display: none;
 }
 
-.maiuka-phrases {
+.mauika-phrases {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   gap: .55rem;
   margin: .55rem 0;
 }
 
-.maiuka-phrases > div {
+.mauika-phrases > div {
   padding: .55rem .7rem;
-  border: 1px solid var(--maiuka-border);
+  border: 1px solid var(--mauika-border);
   border-radius: .5rem;
 }
 
-.maiuka-phrases dt {
+.mauika-phrases dt {
   font-weight: 700;
   line-height: 1.45;
 }
 
-.maiuka-phrases dd {
+.mauika-phrases dd {
   margin: .15rem 0 0;
 }
 
-.maiuka-prompts {
+.mauika-prompts {
   margin: .55rem 0 0;
   padding-inline-start: 1.25rem;
 }
 
-.maiuka-prompts span {
+.mauika-prompts span {
   display: block;
   min-height: 1.65rem;
   margin-bottom: .5rem;
   border-bottom: 1px solid currentColor;
 }
 
-.maiuka-drawing {
+.mauika-drawing {
   min-height: 8rem;
   margin-top: .55rem;
   border: 1px dashed currentColor;
@@ -433,21 +433,21 @@ body:has(.maiuka-page) {
 }
 
 @media print {
-  body:has(.maiuka-page) {
+  body:has(.mauika-page) {
     background: white;
   }
 
-  #root:has(.maiuka-page) > .topbar,
-  .maiuka-print,
-  .maiuka-audio,
-  .maiuka-conversation-actions,
-  .maiuka-answers,
-  .maiuka-study-answer,
-  .maiuka-course-return {
+  #root:has(.mauika-page) > .topbar,
+  .mauika-print,
+  .mauika-audio,
+  .mauika-conversation-actions,
+  .mauika-answers,
+  .mauika-study-answer,
+  .mauika-course-return {
     display: none;
   }
 
-  #root:has(.maiuka-page) > .shell {
+  #root:has(.mauika-page) > .shell {
     display: block;
     width: auto;
     max-width: none;
@@ -455,29 +455,29 @@ body:has(.maiuka-page) {
     padding: 0;
   }
 
-  .maiuka-page {
+  .mauika-page {
     display: block;
     color: black;
     font-size: 10.5pt;
   }
 
-  .maiuka-page p {
+  .mauika-page p {
     margin-top: .3rem;
     line-height: 1.39;
     orphans: 3;
     widows: 3;
   }
 
-  .maiuka-page .maiuka-study-section p + p {
+  .mauika-page .mauika-study-section p + p {
     margin-top: .45rem;
   }
 
-  .maiuka-page :is(h1, h2, h3, h4) {
+  .mauika-page :is(h1, h2, h3, h4) {
     break-after: avoid;
   }
 
-  .maiuka-profile,
-  .maiuka-curriculum {
+  .mauika-profile,
+  .mauika-curriculum {
     padding: .7rem 0;
     border: 0;
     border-radius: 0;
@@ -485,34 +485,34 @@ body:has(.maiuka-page) {
     background: transparent;
   }
 
-  .maiuka-profile .maiuka-avatar {
+  .mauika-profile .mauika-avatar {
     width: 22mm;
   }
 
-  .maiuka-curriculum {
+  .mauika-curriculum {
     break-after: page;
   }
 
-  .maiuka-curriculum-units {
+  .mauika-curriculum-units {
     grid-template-columns: 1fr;
   }
 
-  .maiuka-profile::before,
-  .maiuka-curriculum::before,
-  .maiuka-conversation::before,
-  .maiuka-worksheet::before {
+  .mauika-profile::before,
+  .mauika-curriculum::before,
+  .mauika-conversation::before,
+  .mauika-worksheet::before {
     height: auto;
     border-top: 2px solid #7b8699;
     border-radius: 0;
     background: none;
   }
 
-  .maiuka-lesson {
+  .mauika-lesson {
     display: block;
   }
 
-  .maiuka-conversation,
-  .maiuka-worksheet {
+  .mauika-conversation,
+  .mauika-worksheet {
     display: block;
     padding: .55rem 0 0;
     border: 0;
@@ -521,22 +521,22 @@ body:has(.maiuka-page) {
     background: transparent;
   }
 
-  .maiuka-conversation > * + *,
-  .maiuka-worksheet > * + * {
+  .mauika-conversation > * + *,
+  .mauika-worksheet > * + * {
     margin-top: .55rem;
   }
 
-  .maiuka-worksheet,
-  .maiuka-lesson + .maiuka-lesson {
+  .mauika-worksheet,
+  .mauika-lesson + .mauika-lesson {
     break-before: page;
   }
 
-  .maiuka-dialogue {
+  .mauika-dialogue {
     gap: .15rem;
   }
 
-  .maiuka-turn,
-  .maiuka-turn.teacher {
+  .mauika-turn,
+  .mauika-turn.teacher {
     display: grid;
     align-items: baseline;
     grid-template-columns: 7em 1fr 1fr;
@@ -551,104 +551,104 @@ body:has(.maiuka-page) {
     break-inside: avoid;
   }
 
-  .maiuka-turn p {
+  .mauika-turn p {
     margin: 0;
   }
 
-  .maiuka-turn [lang="yo"] {
+  .mauika-turn [lang="yo"] {
     font-size: 1em;
   }
 
-  .maiuka-translation.is-hidden {
+  .mauika-translation.is-hidden {
     display: block;
   }
 
-  .maiuka-worksheet header,
-  .maiuka-conversation section,
-  .maiuka-study-overview,
-  .maiuka-study-section p,
-  .maiuka-study-practice,
-  .maiuka-study-answer,
-  .maiuka-phrases > div {
+  .mauika-worksheet header,
+  .mauika-conversation section,
+  .mauika-study-overview,
+  .mauika-study-section p,
+  .mauika-study-practice,
+  .mauika-study-answer,
+  .mauika-phrases > div {
     break-inside: avoid;
   }
 
-  .maiuka-study-overview,
-  .maiuka-study-index,
-  .maiuka-study-plan,
-  .maiuka-study-practice,
-  .maiuka-history-copy,
-  .maiuka-dialogue-guide {
+  .mauika-study-overview,
+  .mauika-study-index,
+  .mauika-study-plan,
+  .mauika-study-practice,
+  .mauika-history-copy,
+  .mauika-dialogue-guide {
     background: transparent;
   }
 
-  .maiuka-study-overview {
+  .mauika-study-overview {
     grid-template-columns: 1.1fr 1fr;
     gap: .6rem;
   }
 
-  .maiuka-study-index,
-  .maiuka-study-plan,
-  .maiuka-study-practice {
+  .mauika-study-index,
+  .mauika-study-plan,
+  .mauika-study-practice {
     padding: .45rem .6rem;
   }
 
-  .maiuka-study-overview li + li,
-  .maiuka-study-sources li + li {
+  .mauika-study-overview li + li,
+  .mauika-study-sources li + li {
     margin-top: .15em;
   }
 
-  .maiuka-study-section {
+  .mauika-study-section {
     margin-block: .55rem;
     padding-block-start: .4rem;
   }
 
-  .maiuka-study-practice,
-  .maiuka-study-table {
+  .mauika-study-practice,
+  .mauika-study-table {
     margin-top: .45rem;
   }
 
-  .maiuka-study-table {
+  .mauika-study-table {
     break-inside: avoid;
   }
 
-  .maiuka-study-table :is(th, td) {
+  .mauika-study-table :is(th, td) {
     padding: .25rem .45rem;
   }
 
-  .maiuka-printed-answer {
+  .mauika-printed-answer {
     display: block;
     padding-inline-start: .65rem;
     border-inline-start: 2px solid #7b8699;
     break-inside: avoid;
   }
 
-  .maiuka-print-fields {
+  .mauika-print-fields {
     display: flex;
     flex-wrap: wrap;
     gap: .35rem 1.5rem;
   }
 
-  .maiuka-phrases {
+  .mauika-phrases {
     grid-template-columns: repeat(2, 1fr);
     gap: .4rem;
   }
 
-  .maiuka-phrases > div {
+  .mauika-phrases > div {
     padding: .35rem .55rem;
     border-color: #777;
   }
 
-  .maiuka-drawing {
+  .mauika-drawing {
     min-height: 4.5rem;
   }
 
-  .maiuka-prompts span {
+  .mauika-prompts span {
     min-height: 1.3rem;
     margin-bottom: .35rem;
   }
 
-  .maiuka-study-sources ul {
+  .mauika-study-sources ul {
     display: flex;
     flex-wrap: wrap;
     gap: .15rem .9rem;
@@ -656,11 +656,11 @@ body:has(.maiuka-page) {
     list-style: none;
   }
 
-  .maiuka-study-sources li + li {
+  .mauika-study-sources li + li {
     margin-top: 0;
   }
 
-  .maiuka-worksheet footer a {
+  .mauika-worksheet footer a {
     color: inherit;
   }
 }

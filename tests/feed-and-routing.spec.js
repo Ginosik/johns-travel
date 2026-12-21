@@ -33,7 +33,7 @@ test("renders the public story library in Portuguese by default", async ({ page 
   await expect(page.locator('.character-rail')).toBeVisible();
   await expect(page.locator('.character-rail-item[href="/day/1"]')).toHaveAttribute("data-tooltip", "John");
   await expect(page.locator('.character-rail-item[href="/mariana"]')).toHaveAttribute("data-tooltip", "Mariana");
-  await expect(page.locator('.character-rail-item[href="/maiuka"]')).toHaveAttribute("data-tooltip", "Maiuka");
+  await expect(page.locator('.character-rail-item[href="/mauika"]')).toHaveAttribute("data-tooltip", "Mauika");
   await expect(page.locator('.top-nav-link[href="/mariana"]')).toHaveCount(0);
   await expect(page.getByRole("button", { name: "English" })).toHaveAttribute("aria-pressed", "true");
 
@@ -155,28 +155,28 @@ test("provides data-driven previous and next story links", async ({ page }) => {
   await expect(page.getByRole("link", { name: pt.previousStory })).toHaveAttribute("href", "/day/3");
 });
 
-test("opens and prints Maiuka's Yoruba worksheet", async ({ page }) => {
+test("opens and prints Mauika's Yoruba worksheet", async ({ page }) => {
   await page.addInitScript(() => {
     window.print = () => document.body.setAttribute("data-printed", "yes");
   });
   await page.goto("/");
-  await page.getByRole("link", { name: "Abrir o perfil de Maiuka e aprender iorubá" }).click();
-  await expect(page).toHaveURL("/maiuka");
-  await expect(page.getByRole("heading", { name: "Maiuka", exact: true })).toBeVisible();
-  const firstUnit = page.locator(".maiuka-lesson").first();
-  await expect(page.locator(".maiuka-curriculum-units").getByRole("link")).toHaveCount(9);
+  await page.getByRole("link", { name: "Abrir o perfil de Mauika e aprender iorubá" }).click();
+  await expect(page).toHaveURL("/mauika");
+  await expect(page.getByRole("heading", { name: "Mauika", exact: true })).toBeVisible();
+  const firstUnit = page.locator(".mauika-lesson").first();
+  await expect(page.locator(".mauika-curriculum-units").getByRole("link")).toHaveCount(9);
   await expect(page.getByRole("navigation", { name: "Nesta lição", exact: true })).toHaveCount(6);
   await firstUnit.getByRole("link", { name: "Tons, vogais e pontos sob as letras", exact: true }).click();
   await expect(page).toHaveURL(/#greetings-tones$/);
   await expect(page.locator("#greetings-tones")).toBeInViewport();
   await expect(firstUnit.locator('[lang="yo"]').getByText("Ẹ káàárọ̀", { exact: true })).toBeVisible();
-  await expect(firstUnit.locator(".maiuka-dialogue .maiuka-turn")).toHaveCount(11);
+  await expect(firstUnit.locator(".mauika-dialogue .mauika-turn")).toHaveCount(11);
   await expect(page.getByRole("button", { name: /^Ouvir em iorubá:/ })).toHaveCount(45);
   await expect(firstUnit.getByRole("button", { name: "Ouvir conversa completa" })).toBeVisible();
-  await expect(page.getByText("Meu nome é Maiuka.", { exact: true })).toBeVisible();
+  await expect(page.getByText("Meu nome é Mauika.", { exact: true })).toBeVisible();
   await firstUnit.getByRole("button", { name: "Ocultar traduções" }).click();
-  await expect(page.getByText("Meu nome é Maiuka.", { exact: true })).toBeHidden();
-  await expect(firstUnit.locator(".maiuka-dialogue").getByText("Orúkọ mi ni Maiuka.", { exact: true })).toBeVisible();
+  await expect(page.getByText("Meu nome é Mauika.", { exact: true })).toBeHidden();
+  await expect(firstUnit.locator(".mauika-dialogue").getByText("Orúkọ mi ni Mauika.", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Imprimir lições" }).click();
   await expect(page.locator("body")).toHaveAttribute("data-printed", "yes");
   await page.getByRole("button", { name: "English" }).click();
@@ -186,7 +186,7 @@ test("opens and prints Maiuka's Yoruba worksheet", async ({ page }) => {
   await expect(page.getByRole("button", { name: /^Listen in Yoruba:/ })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Listen to the full conversation" })).toHaveCount(0);
   await expect(page.locator(".topbar")).toBeHidden();
-  await expect(page.getByText("My name is Maiuka.", { exact: true })).toBeVisible();
+  await expect(page.getByText("My name is Mauika.", { exact: true })).toBeVisible();
   await expect(firstUnit.getByText("Name ___________________").first()).toBeVisible();
   await expect(page.getByRole("heading", { name: "Greetings in Yoruba" })).toBeVisible();
 });

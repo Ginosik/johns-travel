@@ -4,7 +4,7 @@ import { mkdir, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { loadEnvFile } from "node:process";
 import { parseArgs } from "node:util";
-import { getMaiukaAudioPath, maiuka } from "../src/data/maiuka.js";
+import { getMauikaAudioPath, mauika } from "../src/data/mauika.js";
 
 const { values: options } = parseArgs({ options: {
   env: { type: "string", default: ".env" },
@@ -16,19 +16,19 @@ const { values: options } = parseArgs({ options: {
 if (existsSync(options.env)) loadEnvFile(options.env);
 
 const apiKey = process.env.ELEVENLABS_API_KEY;
-const modelId = process.env.ELEVENLABS_MAIUKA_MODEL_ID || "eleven_v4";
+const modelId = process.env.ELEVENLABS_MAUIKA_MODEL_ID || "eleven_v4";
 const voiceIds = {
-  maiuka: process.env.ELEVENLABS_VOICE_MAIUKA || "dvbL7qkNGZY1IqPGZAjM", // Elowen
-  teacher: process.env.ELEVENLABS_VOICE_MAIUKA_TEACHER || "OZ0L6eISlOejga3XjDFt" // Talia
+  mauika: process.env.ELEVENLABS_VOICE_MAUIKA || "dvbL7qkNGZY1IqPGZAjM", // Elowen
+  teacher: process.env.ELEVENLABS_VOICE_MAUIKA_TEACHER || "OZ0L6eISlOejga3XjDFt" // Talia
 };
 
-const jobs = maiuka.lessons.flatMap((lesson) => [
+const jobs = mauika.lessons.flatMap((lesson) => [
   ...lesson.dialogue.map((line) => ({ id: line.id, speaker: line.speaker, text: line.yo })),
   ...lesson.phrases.map((phrase) => ({ id: phrase.id, speaker: "teacher", text: phrase.yoruba }))
-].map((job) => ({ ...job, filePath: join("public", getMaiukaAudioPath(lesson.id, job.id)) })));
+].map((job) => ({ ...job, filePath: join("public", getMauikaAudioPath(lesson.id, job.id)) })));
 const selectedJobs = jobs.filter((job) => !options.clip || job.id === options.clip);
 
-if (!selectedJobs.length) throw new Error(`No Maiuka clip matched "${options.clip}".`);
+if (!selectedJobs.length) throw new Error(`No Mauika clip matched "${options.clip}".`);
 if (!options["dry-run"] && !apiKey) throw new Error("Set ELEVENLABS_API_KEY in the local .env file.");
 
 async function generateClip(job) {

@@ -27,7 +27,7 @@
     "audio:day2:elevenlabs": "node scripts/generate-elevenlabs-audio.mjs --post day-2 --output-format mp3_44100_128",
     "audio:elevenlabs:voices": "node scripts/list-elevenlabs-voices.mjs",
     "audio:mariana:elevenlabs": "node scripts/generate-mariana-audio.mjs",
-    "audio:maiuka:elevenlabs": "node scripts/generate-maiuka-audio.mjs"
+    "audio:mauika:elevenlabs": "node scripts/generate-mauika-audio.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^4.3.4",

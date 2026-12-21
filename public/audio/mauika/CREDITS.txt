@@ -1,0 +1,7 @@
+Gravações sintéticas do curso de iorubá da Mauika
+
+Geradas com ElevenLabs Eleven v4 em iorubá (yo).
+Vozes-base: Elowen (Mauika) e Talia (personagens adultas e vocabulário).
+As falas de Mauika receberam ajuste local de altura e formantes no Praat.
+https://elevenlabs.io/docs/overview/models#eleven-v4
+https://praat.org/manual/Sound__Change_speaker___.html

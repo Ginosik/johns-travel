@@ -7,7 +7,7 @@ import Ecos from "./pages/Ecos.jsx";
 import Mercado from "./pages/Mercado.jsx";
 import DevWordsPage from "./pages/DevWordsPage.jsx";
 import FeedPage from "./pages/FeedPage.jsx";
-import MaiukaPage from "./pages/MaiukaPage.jsx";
+import MauikaPage from "./pages/MauikaPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import MarianaPage from "./pages/MarianaPage.jsx";
 import TripMapPage from "./pages/TripMapPage.jsx";
@@ -77,8 +77,9 @@ function App() {
       <Route path="/day/:dayNumber" element={<StoryRoute initialPlayback={initialPlayback} />} />
       <Route path="/hindi/:lessonNumber" element={<StoryRoute initialPlayback={initialPlayback} />} />
       <Route path="/mariana" element={<MarianaPage />} />
-      <Route path="/maluzinha" element={<Navigate to="/maiuka" replace />} />
-      <Route path="/maiuka" element={<MaiukaPage />} />
+      <Route path="/maluzinha" element={<Navigate to="/mauika" replace />} />
+      <Route path="/maiuka" element={<Navigate to="/mauika" replace />} />
+      <Route path="/mauika" element={<MauikaPage />} />
       <Route path="/day1.html" element={<Navigate to="/day/1" replace />} />
       <Route path="/trip-map" element={<TripMapPage onOpenPost={navigateToPost} />} />
       <Route path="/aventuras" element={<AdventuresPage />} />
